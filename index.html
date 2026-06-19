@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tavola dei Santi — Aceite de Oliva Virgen Extra DOP Colombia | Dieta Mediterránea</title>
+  <meta name="description" content="Comprar aceite de oliva italiano premium en Bogotá, Medellín y Colombia. Importación directa, calidad DOP certificada. Disfruta los beneficios de la dieta mediterránea.">
+  <meta name="keywords" content="Aceite de oliva virgen extra DOP Colombia, Dieta mediterránea Colombia, Comprar aceite de oliva italiano Bogotá, Aceite de oliva italiano Medellín, Aceite extra virgen premium">
+  
+  <!-- Local SEO JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Tavola dei Santi",
+    "image": "https://tavoladeisanti.com/assets/images/logo.png",
+    "description": "La despensa italiana premium en Colombia. Especialistas en Aceite de Oliva Virgen Extra DOP de importación directa.",
+    "url": "https://tavoladeisanti.com",
+    "telephone": "+573112442039",
+    "email": "tavoladeisanti@gmail.com",
+    "areaServed": [
+      { "@type": "City", "name": "Bogotá" },
+      { "@type": "City", "name": "Medellín" },
+      { "@type": "City", "name": "Cali" },
+      { "@type": "City", "name": "Barranquilla" },
+      { "@type": "City", "name": "Cartagena" }
+    ],
+    "priceRange": "$$$"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* Homepage-specific overrides */
+    .hero-eyebrow,
+    .hero-title,
+    .hero-cta {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+            <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+      <span class="navbar-logo-sub" style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-left:0.5rem;display:none;">La Despensa Italiana in Colombia</span>
+    </a>
+
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group" aria-label="Seleccionar moneda">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Menu mobile">
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- ── HERO ─────────────────────────────────────────── -->
+    <section class="hero" aria-label="Hero">
+      <img
+        class="hero-image"
+        src="assets/images/oliveto_toscana.jpg"
+        alt="Oliveto Toscano — Campi Italiani, origine del Toscano IGP"
+        fetchpriority="high"
+        style="object-position:center 60%;"
+      >
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" data-i18n="hero-eyebrow">La Despensa Italiana en Colombia</p>
+        <h1 class="hero-title" data-i18n="hero-title">El alma culinaria de Italia, en tu mesa.</h1>
+        <a href="tienda.html" class="hero-cta" id="hero-cta-btn" data-i18n="hero-cta">
+          DESCUBRIR LOS PRODUCTOS →
+        </a>
+      </div>
+    </section>
+
+    <!-- ── STATS BAR ─────────────────────────────────────── -->
+    <div class="stats-bar" aria-label="Estadísticas del producto">
+      <div class="stats-bar-item">
+        <div class="stats-bar-value">100%</div>
+        <div class="stats-bar-label" data-i18n="stats-1-label">100% Extra Virgen</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-value">24h</div>
+        <div class="stats-bar-label" data-i18n="stats-2-label">Primera Prensada</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-value">DOP</div>
+        <div class="stats-bar-label" data-i18n="stats-3-label">DOP Certificado</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-value">Campi Italiani</div>
+        <div class="stats-bar-label" data-i18n="stats-4-label">Campi Italiani · Colombia</div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED PRODUCTS ─────────────────────────────── -->
+    <section class="section container" aria-labelledby="featured-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="featured-heading" data-i18n="featured-title">Selección Destacada</h2>
+        <a href="tienda.html" class="section-link" id="view-all-link" data-i18n="featured-link">VER TODO →</a>
+      </div>
+      <div class="featured-grid" id="featured-grid">
+        <!-- injected by JS -->
+      </div>
+    </section>
+
+    <!-- ── ABOUT SPLIT ────────────────────────────────────── -->
+    <section class="about-split" id="chi-siamo" aria-labelledby="about-heading">
+      <div class="about-split-image" data-reveal="left">
+        <img
+          src="assets/images/raccolta_mani.jpg"
+          alt="Raccolta a mano delle olive — Campi Italiani, Toscana"
+          loading="lazy"
+          style="object-position:center;"
+        >
+      </div>
+      <div class="about-split-content" data-reveal>
+        <p class="about-eyebrow" data-i18n="about-eyebrow">Quiénes Somos</p>
+        <h2 class="about-title" id="about-heading" data-i18n="about-title">Del olivar a tu mesa. Sin paradas intermedias.</h2>
+        <p class="about-body" data-i18n="about-body1">
+          La mayoría del aceite de oliva que llega a Colombia no es lo que dice ser. Nosotros traemos el Toscano IGP — cosechado a mano, prensado en frío en menos de 24 horas, con certificación europea y número de lote trazable.
+        </p>
+        <p class="about-body" data-i18n="about-body2">
+          No somos distribuidores. Somos curadores. Viajamos a Italia, visitamos los olivares y seleccionamos solo lo que pondríamos en nuestra propia mesa.
+        </p>
+        <div class="about-details">
+          <div class="about-detail-item">
+            <div class="about-detail-label" data-i18n="about-detail-1-label">Acidez Máxima</div>
+            <div class="about-detail-value">&lt;0,3%</div>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-label" data-i18n="about-detail-2-label">Certificación</div>
+            <div class="about-detail-value">IGP</div>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-label" data-i18n="about-detail-3-label">Proceso</div>
+            <div class="about-detail-value" data-i18n="about-detail-3-val">Prensada en frío</div>
+          </div>
+        </div>
+        <a href="nosotros.html" class="btn btn-outline" id="about-cta-btn" data-i18n="about-cta">NUESTRA HISTORIA →</a>
+      </div>
+    </section>
+
+    <!-- ── MISIÓN SPLIT (campo real) ─────────────────────── -->
+    <section class="about-split" aria-labelledby="mision-heading" style="flex-direction:row-reverse;">
+      <div class="about-split-image" data-reveal="right">
+        <img
+          src="assets/images/olivo_campo_franci.jpg"
+          alt="Terrazza oliveti Frantoio Franci — primavera, Toscana"
+          loading="lazy"
+          style="object-position:center;"
+        >
+      </div>
+      <div class="about-split-content" data-reveal>
+        <p class="about-eyebrow" data-i18n="mission-eyebrow">Nuestra Misión</p>
+        <h2 class="about-title" id="mision-heading" data-i18n="mission-title">Calidad sin compromiso.</h2>
+        <p class="about-body" data-i18n="mission-body">
+          Cada botella de Toscano IGP está numerada y es trazable hasta el olivar de origen. Verificamos personalmente cada etapa del proceso: cosecha manual en temporada, prensado en frío a menos de 27°C, análisis de acidez certificado y sellado con numeración de lote.
+        </p>
+        <p class="about-body" style="color:var(--muted);font-size:0.88rem;">
+          <em>"La buena comida no necesita mentiras. Solo necesita el proceso correcto."</em>
+        </p>
+        <a href="certificazioni.html" class="btn btn-outline" id="mission-cta-btn">VER CERTIFICACIONES →</a>
+      </div>
+    </section>
+
+    <!-- ── LIFESTYLE BANNER ──────────────────────────────────────── -->
+    <section style="width:100%; height:70vh; min-height:500px; position:relative; overflow:hidden;" aria-label="Lifestyle">
+      <img src="assets/images/campagna_tavola.jpg" alt="Toscano IGP en la mesa italiana" style="width:100%; height:100%; object-fit:cover;">
+    </section>
+
+    <!-- ── QUOTE ──────────────────────────────────────────── -->
+    <section class="quote-section" aria-label="Cita">
+      <p class="quote-mark" aria-hidden="true">"</p>
+      <blockquote class="quote-text" data-i18n="quote-text">
+        Lo que comes refleja quién eres. Nosotros traemos el estándar italiano a tu mesa en Colombia.
+      </blockquote>
+      <p class="quote-author">— Tavola dei Santi · Importación directa desde los Campi Italiani</p>
+    </section>
+
+    <!-- ── NEWSLETTER ─────────────────────────────────────── -->
+    <section class="newsletter" id="contatti" aria-labelledby="newsletter-heading">
+      <p class="newsletter-eyebrow" data-i18n="newsletter-eyebrow">Mantente Informado</p>
+      <h2 class="newsletter-title" id="newsletter-heading" data-i18n="newsletter-title">Recibe nuestras novedades</h2>
+      <p class="newsletter-sub" data-i18n="newsletter-sub">Nuevos productos, recetas italianas y ofertas exclusivas directamente en tu correo.</p>
+      <form class="newsletter-form" id="newsletter-form" onsubmit="handleNewsletter(event)">
+        <input
+          type="email"
+          class="newsletter-input"
+          id="newsletter-email"
+          placeholder="Tu correo electrónico"
+          data-i18n="newsletter-placeholder"
+          required
+          autocomplete="email"
+          aria-label="Correo electrónico"
+        >
+        <button type="submit" class="newsletter-btn" id="newsletter-submit" data-i18n="newsletter-btn">SUSCRIBIRME</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-3">Cajas de Regalo</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Servicio al Cliente</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank" rel="noopener">WhatsApp CS</a></li>
+            <li><a href="#contatti">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <style>
+    .wa-float { position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;align-items:center;gap:0;filter:drop-shadow(0 4px 16px rgba(37,211,102,0.35));transition:transform 0.2s ease; }
+    .wa-float:hover { transform:scale(1.05); }
+    .wa-bubble { display:none;background:#fff;border:1px solid #e0dfdb;padding:0.6rem 1rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;color:#111;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+    .wa-float:hover .wa-bubble { display:block; }
+    .wa-btn { width:56px;height:56px;background:#25D366;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(37,211,102,0.45); }
+    .wa-btn svg { width:28px;height:28px;fill:#fff; }
+  </style>
+  <a class="wa-float" href="https://wa.me/573173715421?text=Hola%20Alex%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" id="wa-float-btn" aria-label="Contáctanos en WhatsApp">
+    <span class="wa-bubble">Alex · Operations Manager</span>
+    <span class="wa-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    </span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    // ── Single Product Data ───────────────────────────────────
+    const PRODUCTS = [
+      {
+        id: 'toscano-igp-500ml',
+        name: 'Toscano IGP 0,5l',
+        subtitle: 'Bio · Extra Vergine · Campi Italiani IGP',
+        priceEur: 22.40,
+        originalEur: null,
+        img: 'assets/images/toscano_igp_500ml_real.webp',
+        img2: 'assets/images/toscano_igp_retro.jpg',
+        badge: 'IGP',
+        desc: 'Aceite de oliva extra virgen certificado IGP, primera prensada en frío, acidez <0,3%.',
+        category: 'Aceite de Oliva Extra Virgen'
+      }
+    ];
+
+    function makeProductCard(p, i) {
+      const badgeHTML = p.badge ? `
+        <span class="product-badge product-badge--best">${p.badge}</span>` : '';
+
+      return `
+        <article class="product-card" data-reveal data-delay="1" id="card-${p.id}" style="max-width:520px;margin:0 auto;">
+          <div class="product-card-images">
+            ${badgeHTML}
+            <img class="img-primary" src="${p.img}" alt="${p.name}" loading="eager">
+            <img class="img-hover" src="${p.img2}" alt="${p.name} — retro etichetta" loading="lazy">
+          </div>
+          <div class="product-card-body">
+            <div class="product-card-top">
+              <div>
+                <div class="product-card-name">${p.name}</div>
+                <div class="product-card-subtitle">${p.subtitle}</div>
+              </div>
+              <div class="product-card-pricing">
+                <span class="product-card-price" data-price-eur="${p.priceEur}">
+                  ${Currency.format(p.priceEur)}
+                </span>
+              </div>
+            </div>
+            <div style="font-family:var(--font-sans);font-size:0.7rem;color:var(--muted);margin:0.5rem 0 1rem;letter-spacing:0.04em;">
+              También disponible en 6×0,5L y 12×0,5L (−10%)
+            </div>
+            <div class="product-card-actions">
+              <button class="btn-cart" id="add-cart-${p.id}" onclick="addToCart('${p.id}')">
+                Agregar al Carrito
+              </button>
+              <a href="tienda.html" class="btn-detail" id="detail-${p.id}">Descubrir →</a>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (product) {
+        Cart.add({
+          id: product.id,
+          name: product.name,
+          priceEur: product.priceEur,
+          image: product.img,
+          variant: '0,5L',
+          category: product.category
+        });
+      }
+    }
+
+    function renderFeatured() {
+      const grid = document.getElementById('featured-grid');
+      if (!grid) return;
+      // Single product — centered, not full grid
+      grid.style.gridTemplateColumns = '1fr';
+      grid.style.maxWidth = '520px';
+      grid.style.margin = '0 auto';
+      grid.innerHTML = makeProductCard(PRODUCTS[0], 0);
+    }
+
+
+    // ── Scroll Reveal ─────────────────────────────────────────
+    function initReveal() {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(el => {
+          if (el.isIntersecting) {
+            el.target.classList.add('in-view');
+            obs.unobserve(el.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+    }
+
+    // ── Mobile Nav ────────────────────────────────────────────
+    function initMobileNav() {
+      const btn   = document.getElementById('hamburger-btn');
+      const nav   = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', () => {
+        nav.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      });
+      close.addEventListener('click', () => {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    }
+
+    // ── Newsletter ────────────────────────────────────────────
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const input = document.getElementById('newsletter-email');
+      if (input && input.value) {
+        showToast('✓ ¡Suscripción completada! Gracias.');
+        input.value = '';
+      }
+    }
+
+    // ── Init ──────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      renderFeatured();
+      Currency.initSwitcher();
+      Cart.updateCartUI();
+      initReveal();
+      initMobileNav();
+    });
+  </script>
+</body>
+</html>

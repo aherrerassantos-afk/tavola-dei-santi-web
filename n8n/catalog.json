@@ -1,0 +1,137 @@
+{
+  "products": [
+    {
+      "id": "olio-001",
+      "slug": "olio-extravergine-500ml-aereo",
+      "name": "Olio Extra Vergine 500ml",
+      "categoryLabel": "Olio di Oliva",
+      "category": "olio",
+      "priceEur": 35.09,
+      "originalPriceEur": null,
+      "baseCostEur": 25.06,
+      "margin": 0.40,
+      "stock": 48,
+      "featured": true,
+      "shortDesc": "Prima spremitura a freddo, Puglia. Spedizione aerea diretta dall'Italia.",
+      "description": "Olio extra vergine di oliva di primissima qualità, proveniente dalle colline della Puglia. Ogni bottiglia è il risultato di una raccolta manuale delle olive al giusto grado di maturazione, seguita da una spremitura a freddo entro 24 ore. Acidità inferiore allo 0.3%. Aroma fruttato con note di pomodoro verde e erba fresca, con un finale leggermente piccante.",
+      "notes": "Raccolta: ottobre-novembre. Varietà: Ogliarola e Coratina. DOP certificato.",
+      "shippingType": "aereo",
+      "volume": "500ml",
+      "origin": "Puglia, Italia",
+      "image": "assets/images/olio_500ml.png",
+      "images": ["assets/images/olio_500ml.png"],
+      "tags": ["olio", "extravergine", "puglia", "italiano", "DOP", "500ml"],
+      "importData": {
+        "costPerBottleEur": 25.06,
+        "costPerBottleUsd": 28.81,
+        "costPerBottleCop": 119278.21,
+        "batchBottles": 48,
+        "shippingMode": "AEREO PEQUEÑOS COURIER"
+      }
+    },
+    {
+      "id": "olio-002",
+      "slug": "olio-extravergine-800ml-riserva",
+      "name": "Olio Riserva 800ml",
+      "categoryLabel": "Olio di Oliva",
+      "category": "olio",
+      "priceEur": 49.90,
+      "originalPriceEur": 58.00,
+      "baseCostEur": 35.64,
+      "margin": 0.40,
+      "stock": 24,
+      "featured": true,
+      "shortDesc": "Selezione riserva 800ml. Il meglio delle olive toscane, spedizione marittima.",
+      "description": "La nostra Riserva 800ml rappresenta il meglio della produzione italiana. Selezionata tra le olive di maggiore qualità della stagione, questa riserva è invecchiata in condizioni ottimali per sviluppare una complessità aromatica unica. Note di mandorla, carciofo e un finale persistente ed elegante. Ideale per condire piatti delicati o da gustare da solo con buon pane.",
+      "notes": "Edizione limitata. Numerata bottiglia per bottiglia.",
+      "shippingType": "marittimo",
+      "volume": "800ml",
+      "origin": "Toscana, Italia",
+      "image": "assets/images/olio_800ml.png",
+      "images": ["assets/images/olio_800ml.png"],
+      "tags": ["olio", "extravergine", "toscana", "riserva", "800ml", "premium"],
+      "importData": {
+        "batchBottles": 36,
+        "shippingMode": "MARITIMO GRANDES 800ML"
+      }
+    },
+    {
+      "id": "regalo-001",
+      "slug": "confezione-regalo-due-olii",
+      "name": "Confezione Regalo 2 Bottiglie",
+      "categoryLabel": "Confezioni Regalo",
+      "category": "regalo",
+      "priceEur": 65.00,
+      "originalPriceEur": 75.00,
+      "baseCostEur": 46.43,
+      "margin": 0.40,
+      "stock": 15,
+      "featured": true,
+      "shortDesc": "Due bottiglie 500ml in cassetta di legno artigianale. Il regalo perfetto.",
+      "description": "La nostra confezione regalo include due bottiglie di olio extra vergine 500ml selezionate, confezionate in una elegante cassetta di legno naturale con imbottitura in paglia e nastro d'oro. Accompagnata da una scheda illustrativa sull'origine e le caratteristiche del prodotto. Ideale per regali aziendali, compleanni o occasioni speciali.",
+      "notes": "Possibilità di personalizzazione con biglietto scritto a mano. Contattarci.",
+      "shippingType": "aereo",
+      "volume": "2 × 500ml",
+      "origin": "Puglia, Italia",
+      "image": "assets/images/olio_regalo.png",
+      "images": ["assets/images/olio_regalo.png"],
+      "tags": ["regalo", "confezione", "duo", "olio", "premium", "gift"],
+      "importData": {
+        "batchBottles": 24,
+        "shippingMode": "AEREO PEQUEÑOS COURIER"
+      }
+    },
+    {
+      "id": "olio-003",
+      "slug": "olio-extravergine-500ml-selezione",
+      "name": "Olio Selezione 500ml",
+      "categoryLabel": "Olio di Oliva",
+      "category": "olio",
+      "priceEur": 38.50,
+      "originalPriceEur": null,
+      "baseCostEur": 27.50,
+      "margin": 0.40,
+      "stock": 36,
+      "featured": true,
+      "shortDesc": "Selezione di olive Ogliarola e Frantoio. Equilibrato e versatile in cucina.",
+      "description": "La nostra selezione 500ml combina le migliori olive Ogliarola e Frantoio, raccolte a mano nelle prime settimane di ottobre. Il risultato è un olio equilibrato, con acidità bassissima (0.2%) e un profilo aromatico ampio: fruttato medio, note floreali di mandorla e un finale dolce con un tocco di pepe. Versatile in cucina: crudo su insalate, bruschette, zuppe e carni bianche.",
+      "notes": "Filtrato a freddo. Conservare al fresco e al riparo dalla luce.",
+      "shippingType": "aereo",
+      "volume": "500ml",
+      "origin": "Umbria, Italia",
+      "image": "assets/images/olio_500ml.png",
+      "images": ["assets/images/olio_500ml.png"],
+      "tags": ["olio", "extravergine", "umbria", "selezione", "500ml"],
+      "importData": {
+        "costPerBottleEur": 27.50,
+        "batchBottles": 48,
+        "shippingMode": "AEREO GRANDES 500ML"
+      }
+    }
+  ],
+  "categories": [
+    {"id": "olio",   "name": "Olio di Oliva",      "icon": "🫒", "count": 3},
+    {"id": "pasta",  "name": "Pasta Artigianale",  "icon": "🍝", "count": 0},
+    {"id": "regalo", "name": "Confezioni Regalo",  "icon": "🎁", "count": 1}
+  ],
+  "exchangeRates": {
+    "EUR": 1.0000,
+    "USD": 1.1500,
+    "COP": 4138.70,
+    "source": "Foglio liquidazione importazione",
+    "updatedAt": "2026-06-17T00:00:00Z"
+  },
+  "importSummary": {
+    "totalBottles920kg": 920,
+    "batchSizes": {"aereo_500ml": 48, "aereo_500ml_grande": 60, "maritimo_800ml": 36},
+    "costPerBottle500mlAereo": {"EUR": 25.06, "USD": 28.81, "COP": 119278.21},
+    "sellPricePerBottle500mlAereo": {"EUR": 35.09, "USD": 40.33, "COP": 166989},
+    "margin": "40%"
+  },
+  "meta": {
+    "lastScraped": null,
+    "totalProducts": 4,
+    "lastUpdated": "2026-06-17T21:00:00Z",
+    "version": "2.0.0"
+  }
+}

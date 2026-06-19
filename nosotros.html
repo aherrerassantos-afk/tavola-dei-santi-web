@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chi Siamo — Tavola dei Santi</title>
+  <meta name="description" content="La storia di Tavola dei Santi. Portiamo l'autenticità italiana in Colombia con rispetto, pazienza e passione.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── WhatsApp Float ─── */
+    .wa-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      z-index: 8000;
+      display: flex;
+      align-items: center;
+      gap: 0;
+      filter: drop-shadow(0 4px 16px rgba(37,211,102,0.35));
+      transition: transform 0.2s ease;
+    }
+    .wa-float:hover { transform: scale(1.05); }
+    .wa-bubble {
+      display: none;
+      background: #fff;
+      border: 1px solid #e0dfdb;
+      padding: 0.6rem 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #111;
+      white-space: nowrap;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+    }
+    .wa-float:hover .wa-bubble { display: block; }
+    .wa-btn {
+      width: 56px;
+      height: 56px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(37,211,102,0.45);
+    }
+    .wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ── Team Card ─── */
+    .team-section {
+      padding: 5rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .team-card {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      max-width: 780px;
+    }
+    .team-card-photo {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: var(--grey);
+    }
+    .team-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .team-card-info {
+      padding: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--border);
+    }
+    .team-card-role {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .team-card-name {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 1rem;
+    }
+    .team-card-desc {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .team-card-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+    .team-contact-label {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .team-wa-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .team-wa-link:hover { color: #25D366; }
+    .team-wa-icon {
+      width: 20px;
+      height: 20px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .team-wa-icon svg { width: 11px; height: 11px; fill: #fff; }
+
+    @media (max-width: 700px) {
+      .team-card { grid-template-columns: 1fr; }
+      .team-card-photo { aspect-ratio: 4/3; }
+      .team-card-info { border-left: none; border-top: 1px solid var(--border); }
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .value-item {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: left;
+    }
+    .value-item:last-child { border-right: none; }
+    .value-number {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 300;
+      color: var(--black);
+      opacity: 0.15;
+      margin-bottom: 0.75rem;
+      line-height: 1;
+    }
+    .value-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+    .value-desc {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .value-item:nth-child(2) { border-right: none; }
+      .value-item:nth-child(3) { border-top: 1px solid var(--border); }
+      .value-item:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      .story-grid { grid-template-columns: 1fr; gap: 3rem; }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .value-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .value-item:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body class="page-fade-in">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+            <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+      <span class="navbar-logo-sub" style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-left:0.5rem;display:none;">La Despensa Italiana in Colombia</span>
+    </a>
+
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" class="active" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group" aria-label="Seleccionar moneda">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <path d="M16 10a4 4 0 01-8 0"/>
+        </svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Menu mobile">
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- ── ABOUT SPLIT HERO ──────────────────────────────── -->
+    <section class="about-split" aria-label="Chi siamo">
+      <div class="about-split-content" style="padding: 5rem clamp(2rem, 5vw, 5rem);">
+        <p class="about-eyebrow" data-i18n="ns-eyebrow">Quiénes Somos</p>
+        <h1 class="about-title" data-i18n="ns-h1">Somos la Despensa Italiana en Colombia</h1>
+        <p class="about-body" data-i18n="ns-intro">Tavola dei Santi nace del amor por la tradición gastronómica italiana y la voluntad de traer a Colombia el sabor auténtico del aceite de oliva extra virgen DOP.</p>
+        <p class="about-body">
+          Our mission is to preserve the integrity of Italian tradition, from the fields and mills to your table, offering authentic products made with respect, patience, and passion.
+        </p>
+        <a href="tienda.html" class="btn btn-primary" id="about-shop-btn" style="width: fit-content;">Scopri i Prodotti →</a>
+      </div>
+      <div class="about-split-image">
+        <img
+          src="assets/images/campagna_campo.jpg"
+          alt="Botella Toscano IGP en el campo de olivos italiano"
+          fetchpriority="high"
+          style="transform: scale(1.05); transition: transform 8s ease-out;"
+          id="hero-img"
+        >
+      </div>
+    </section>
+
+    <!-- ── MISSION TEXT ──────────────────────────────────── -->
+    <section class="section container" aria-labelledby="mission-title">
+      <div class="story-grid">
+        <div data-reveal="left">
+          <p class="about-eyebrow">La Nostra Missione</p>
+          <h2 class="about-title" id="mission-title">Preservare la tradizione, bottiglia dopo bottiglia.</h2>
+        </div>
+        <div data-reveal data-delay="2">
+          <p class="about-body">
+            Ogni bottiglia è numerata e tracciabile. Selezioniamo personalmente ogni produttore, visitiamo gli uliveti e verifichiamo ogni fase del processo: dalla raccolta a mano, alla spremitura a freddo entro 24 ore, fino all'imbottigliamento in vetro scuro che preserva le proprietà organolettiche.
+          </p>
+          <p class="about-body">
+            Crediamo che il buon cibo racconti la storia di dove viene. Vogliamo che ogni goccia del nostro olio vi porti in quei campi d'ulivo soleggiati della Campi Italiani e della Toscana — and every product is a piece of Italy you can hold in your hands.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VALUES ────────────────────────────────────────── -->
+    <section class="section--sm bg-grey" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <h2 class="section-title" id="values-title">I Nostri Valori</h2>
+        </div>
+        <div class="values-grid" data-reveal>
+          <div class="value-item">
+            <div class="value-number">01</div>
+            <div class="value-title">Rispetto</div>
+            <p class="value-desc">Rispetto per la terra, per i produttori e per la tradizione millenaria dell'olivicoltura italiana.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-number">02</div>
+            <div class="value-title">Pazienza</div>
+            <p class="value-desc">Ogni bottiglia nasce da un processo lento e accurato. Le cose buone richiedono tempo e dedizione.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-number">03</div>
+            <div class="value-title">Passione</div>
+            <p class="value-desc">La passione per il cibo autentico è la forza che ci spinge a portare l'Italia nel mondo ogni giorno.</p>
+          </div>
+          <div class="value-item">
+            <div class="value-number">04</div>
+            <div class="value-title">Connessione</div>
+            <p class="value-desc">Creiamo un ponte tra Italia e Colombia, unendo culture attraverso il linguaggio universale del cibo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CEO QUOTE ─────────────────────────────────────── -->
+    <section class="quote-section" aria-label="Messaggio del fondatore">
+      <p class="quote-mark" aria-hidden="true">"</p>
+      <blockquote class="quote-text">
+        Tavola dei Santi is more than a name — it's a commitment to Italy's soul. Every bottle carries the patience of our artisans, the richness of our land, and the joy of gathering around a table. We exist to keep tradition alive, one meal at a time.
+      </blockquote>
+      <p class="quote-author">— Julián Herrera, CEO & Founder</p>
+    </section>
+
+    <!-- ── ABOUT PRODUCT SPLIT ────────────────────────────── -->
+    <section class="about-split" aria-label="I nostri prodotti">
+      <div class="about-split-image">
+        <img
+          src="assets/images/toscano_igp_gift_box.png"
+          alt="Confezione regalo Tavola dei Santi in cassetta di legno con Toscano IGP"
+          loading="lazy"
+        >
+      </div>
+      <div class="about-split-content" style="padding: 5rem clamp(2rem, 5vw, 5rem);" data-reveal>
+        <p class="about-eyebrow">I Nostri Prodotti</p>
+        <h2 class="about-title" id="products-title">Selezionati con cura,<br>spediti con amore.</h2>
+        <p class="about-body">
+          Il nostro catalogo include olio extra vergine di oliva DOP dalla Campi Italiani, selezioni speciali dalla Toscana e confezioni regalo artigianali — perfette per portare un pezzo d'Italia sulla tavola di chi ami.
+        </p>
+        <div class="about-details">
+          <div class="about-detail-item">
+            <div class="about-detail-label">Origine</div>
+            <div class="about-detail-value">Campi Italiani · Toscana</div>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-label">Raccolta</div>
+            <div class="about-detail-value">100% Manuale</div>
+          </div>
+          <div class="about-detail-item">
+            <div class="about-detail-label">Spedizione</div>
+            <div class="about-detail-value">Aerea 🇮🇹→🇨🇴</div>
+          </div>
+        </div>
+        <a href="tienda.html" class="btn btn-outline" id="products-cta-btn" style="width: fit-content;">Vai al Negozio →</a>
+      </div>
+    </section>
+
+    <!-- ── OPERATIONS CONTACT ─────────────────────────────── -->
+    <section class="team-section" aria-label="Contatto operativo" id="team">
+      <div class="container">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;padding:2.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);" data-reveal>
+          <div>
+            <p style="font-family:var(--font-sans);font-size:0.58rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;">Contatto Operativo · Colombia</p>
+            <p style="font-family:var(--font-serif);font-size:1.4rem;font-weight:300;color:var(--black);">Per chiarimenti e informazioni operative, se sei già cliente:</p>
+          </div>
+          <a href="https://wa.me/573173715421?text=Hola%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" id="team-wa-link" style="display:inline-flex;align-items:center;gap:0.75rem;font-family:var(--font-sans);font-size:1rem;font-weight:500;color:var(--black);text-decoration:none;border:1px solid var(--border);padding:0.85rem 1.5rem;transition:border-color 0.2s,color 0.2s;white-space:nowrap;" aria-label="Contatta Operations su WhatsApp" onmouseover="this.style.borderColor='#25D366';this.style.color='#25D366';" onmouseout="this.style.borderColor='';this.style.color='var(--black)';">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+            +57 317 3715421
+          </a>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ── CTA ───────────────────────────────────────────── -->
+    <section class="section bg-grey" aria-labelledby="cta-title" style="text-align:center;">
+      <div class="container" style="max-width: 580px; margin: 0 auto;">
+        <p class="about-eyebrow" style="text-align:center;">Inizia Oggi</p>
+        <h2 class="section-title" id="cta-title" style="text-align:center; margin-bottom:1.25rem;">Inizia il tuo viaggio in Italia</h2>
+        <p style="font-family: var(--font-sans); font-size: 0.9rem; color: var(--muted); margin-bottom: 2.5rem; line-height: 1.8;">
+          Scopri la nostra selezione di olio extra vergine e prodotti artigianali. Ogni ordine è un pezzo d'Italia che arriva a casa tua.
+        </p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="tienda.html" class="btn btn-primary" id="cta-shop-link">Scopri i Prodotti</a>
+          <a href="index.html#contatti" class="btn btn-outline" id="cta-contact-link">Contattaci</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-3">Cajas de Regalo</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Servicio al Cliente</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank" rel="noopener">WhatsApp CS</a></li>
+            <li><a href="index.html#contatti">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOATING BUTTON -->
+  <a
+    class="wa-float"
+    href="https://wa.me/573173715421?text=Hola%20Alex%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta."
+    target="_blank"
+    rel="noopener noreferrer"
+    id="wa-float-btn"
+    aria-label="Contatta Alex su WhatsApp"
+  >
+    <span class="wa-bubble">Alex · Operations Manager</span>
+    <span class="wa-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    </span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    Currency.initSwitcher();
+    Cart.updateCartUI();
+
+    // Hero parallax
+    setTimeout(() => {
+      const img = document.getElementById('hero-img');
+      if (img) img.style.transform = 'scale(1)';
+    }, 100);
+
+    // Scroll Reveal
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(el => {
+        if (el.isIntersecting) {
+          el.target.classList.add('in-view');
+          obs.unobserve(el.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+
+    // Mobile Nav
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn   = document.getElementById('hamburger-btn');
+      const nav   = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', () => {
+        nav.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      });
+      close.addEventListener('click', () => {
+        nav.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto — Tavola dei Santi | Aceite de Oliva Italiano Premium Colombia</title>
+  <meta name="description" content="Contáctanos para pedidos de aceite de oliva italiano premium, información sobre productos DOP o si eres cliente de Tavola dei Santi en Colombia. WhatsApp, email.">
+  <meta name="keywords" content="aceite de oliva italiano Colombia, productos italianos premium Colombia, pedidos aceite oliva DOP, importación directa Italia Colombia, contacto Tavola dei Santi">
+  <link rel="canonical" href="https://tavoladeisanti.com/contatti.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Contacto — Tavola dei Santi | Aceite de Oliva Italiano Premium Colombia">
+  <meta property="og:description" content="Contáctanos para pedidos de aceite de oliva italiano premium, información sobre productos DOP o si eres cliente de Tavola dei Santi en Colombia.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tavoladeisanti.com/contatti.html">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Page Header ─── */
+    .page-header {
+      padding: 7rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-header-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+    .page-header-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .page-header-sub {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--muted);
+      max-width: 580px;
+    }
+
+    /* ── Contact Grid ─── */
+    .contact-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+    }
+    .contact-card {
+      padding: 3rem;
+      border-right: 1px solid var(--border);
+    }
+    .contact-card:last-child { border-right: none; }
+    .contact-card-label {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      background: var(--sage);
+      padding: 0.5rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .contact-card#contact-cs .contact-card-label {
+      background: var(--grey);
+      color: var(--black);
+    }
+    .contact-card#contact-ops .contact-card-label {
+      background: var(--sage);
+      color: #fff;
+    }
+    .contact-card#contact-wholesale .contact-card-label {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .contact-card-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+      line-height: 1.1;
+    }
+    .contact-card-desc {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .contact-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .contact-item-label {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-item-value {
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .contact-item-value:hover { color: var(--burgundy); }
+    .contact-wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--black);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      margin-top: 1.5rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .contact-wa-btn:hover { border-color: #25D366; color: #25D366; }
+    .contact-wa-dot {
+      width: 8px; height: 8px;
+      background: #25D366;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* ── Map Banner ─── */
+    .map-banner {
+      background: var(--sage);
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .map-banner-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .map-banner-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .map-banner-text em {
+      font-style: italic;
+      opacity: 0.75;
+    }
+    .map-banner-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 1rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    /* ── FAQ ─── */
+    .faq-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-list {
+      margin-top: 3rem;
+    }
+    .faq-item {
+      border-top: 1px solid var(--border);
+    }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 1rem;
+    }
+    .faq-q-text {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--black);
+    }
+    .faq-icon {
+      font-family: var(--font-sans);
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding-bottom: 1.5rem; }
+    .faq-answer p {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── Newsletter ─── */
+    .contact-newsletter {
+      background: var(--black);
+      padding: 5rem 0;
+    }
+    .contact-newsletter-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-newsletter-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 1rem;
+    }
+    .contact-newsletter-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .contact-newsletter-sub {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 2.5rem;
+    }
+    .contact-newsletter-form {
+      display: flex;
+      gap: 0;
+    }
+    .contact-newsletter-input {
+      flex: 1;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-right: none;
+      padding: 0.9rem 1.25rem;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .contact-newsletter-input::placeholder { color: rgba(255,255,255,0.35); }
+    .contact-newsletter-input:focus { border-color: rgba(255,255,255,0.4); }
+    .contact-newsletter-btn {
+      background: var(--burgundy);
+      color: #fff;
+      border: 1px solid var(--burgundy);
+      padding: 0.9rem 2rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .contact-newsletter-btn:hover { background: #5a0f27; }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .contact-card:last-child { border-bottom: none; }
+      .map-banner-inner { flex-direction: column; text-align: center; }
+      .contact-newsletter-form { flex-direction: column; }
+      .contact-newsletter-input { border-right: 1px solid rgba(255,255,255,0.15); border-bottom: none; }
+    }
+
+    /* ── Contact Form ─── */
+    .contact-form-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--grey);
+    }
+    .contact-form-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .contact-form-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 0.75rem;
+    }
+    .contact-form-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+    .contact-form-sub {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 2.5rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .form-input,
+    .form-textarea,
+    .form-select {
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      color: var(--black);
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus { border-color: var(--black); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--black);
+      color: #fff;
+      border: 1px solid var(--black);
+      padding: 1rem 2.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1rem;
+    }
+    .form-submit:hover { background: #333; }
+    .form-note {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1rem;
+    }
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="page-fade-in">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+      <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+      <span class="navbar-logo-sub" style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-left:0.5rem;display:none;">La Despensa Italiana in Colombia</span>
+    </a>
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" class="active" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav" role="dialog">
+    <button class="mobile-nav-close" id="mobile-nav-close">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- ── PAGE HEADER ──────────────────────────────────────── -->
+    <section class="page-header" aria-labelledby="page-title">
+      <div class="container">
+        <p class="page-header-eyebrow">Contatti · Contacto</p>
+        <h1 class="page-header-title" id="page-title">Contatti —<br><em style="font-style:italic;">Siamo Qui per Te</em></h1>
+        <p class="page-header-sub">
+          Para pedidos de <strong>aceite de oliva italiano Colombia</strong>, consultas sobre productos o información como cliente existente, nuestro equipo está disponible para atenderte de manera personalizada. La importación directa Italia Colombia nos permite mantener precios y calidad superiores al mercado local.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── CONTACT CARDS ───────────────────────────────────────── -->
+    <section class="contact-section" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="contact-grid" data-reveal>
+
+          <!-- Customer Service -->
+          <div class="contact-card" id="contact-cs">
+            <p class="contact-card-label">Customer Service · Atención al Cliente</p>
+            <h2 class="contact-card-title" id="contact-title">Atención al Cliente</h2>
+            <p class="contact-card-desc">
+              Para pedidos nuevos, consultas sobre el producto Toscano IGP, información de certificaciones o cualquier duda general sobre nuestros aceites de oliva italianos en Colombia.
+            </p>
+            <div class="contact-item">
+              <span class="contact-item-label">Email</span>
+              <a href="mailto:tavoladeisanti@gmail.com" class="contact-item-value" id="contact-email">tavoladeisanti@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Teléfono · WhatsApp</span>
+              <a href="https://wa.me/573112442039" class="contact-item-value" id="contact-phone" target="_blank" rel="noopener">+57 311 2442039</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Horario de Atención</span>
+              <span class="contact-item-value" style="cursor:default;">Lun–Vie · 9:00–18:00 COT</span>
+            </div>
+            <a href="https://wa.me/573112442039?text=Hola%2C%20tengo%20una%20consulta%20sobre%20el%20Toscano%20IGP." target="_blank" rel="noopener noreferrer" class="contact-wa-btn" id="cs-wa-btn">
+              <span class="contact-wa-dot"></span>
+              WhatsApp Customer Service →
+            </a>
+          </div>
+
+          <!-- Operations B2B -->
+          <div class="contact-card" id="contact-ops">
+            <p class="contact-card-label">Operations · Mayoristas</p>
+            <h2 class="contact-card-title">Alex<br><span style="font-size:1.4rem;color:var(--muted);font-style:italic;">Operations Manager</span></h2>
+            <p class="contact-card-desc">
+              Para clientes al por mayor (wholesale), seguimiento de pedidos existentes, logística de importación directa Italia→Colombia y consultas operativas.
+            </p>
+            <div class="contact-item">
+              <span class="contact-item-label">WhatsApp · Operations</span>
+              <a href="https://wa.me/573173715421" class="contact-item-value" id="contact-wa-ops" target="_blank" rel="noopener">+57 317 3715421</a>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Para</span>
+              <span class="contact-item-value" style="cursor:default;">Clientes existentes · Pedidos al por mayor</span>
+            </div>
+            <div class="contact-item">
+              <span class="contact-item-label">Respuesta</span>
+              <span class="contact-item-value" style="cursor:default;">&lt; 2 horas en horario laboral</span>
+            </div>
+            <a href="https://wa.me/573173715421?text=Hola%20Alex%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta%20operativa." target="_blank" rel="noopener noreferrer" class="contact-wa-btn" id="ops-wa-btn">
+              <span class="contact-wa-dot"></span>
+              WhatsApp Operations →
+            </a>
+          </div>
+
+          <!-- Third: direct links para clientes wholesale -->
+          <div class="contact-card" id="contact-wholesale" style="background:var(--black);color:#fff;border-right:none;">
+            <p class="contact-card-label" style="color:rgba(255,255,255,0.45);">Wholesale · Clientes al Detal y Mayor</p>
+            <h2 class="contact-card-title" style="color:#fff;">Acceso rápido</h2>
+            <p class="contact-card-desc" style="color:rgba(255,255,255,0.55);">Contacta directamente con el canal correcto según tu necesidad.</p>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;margin-top:1.5rem;">
+              <a href="https://wa.me/573112442039?text=Hola%2C%20quiero%20hacer%20un%20pedido%20del%20Toscano%20IGP." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.6rem;background:#25D366;color:#fff;padding:0.75rem 1.25rem;font-family:var(--font-sans);font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-decoration:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+                WA Customer Service (+57 311)
+              </a>
+              <a href="https://wa.me/573173715421?text=Hola%20Alex%2C%20quiero%20hablar%20sobre%20un%20pedido%20al%20por%20mayor." target="_blank" rel="noopener" style="display:flex;align-items:center;gap:0.6rem;background:#25D366;color:#fff;padding:0.75rem 1.25rem;font-family:var(--font-sans);font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-decoration:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+                WA Operations / Mayor (+57 317)
+              </a>
+              <a href="mailto:tavoladeisanti@gmail.com" style="display:flex;align-items:center;gap:0.6rem;background:var(--burgundy);color:#fff;padding:0.75rem 1.25rem;font-family:var(--font-sans);font-size:0.78rem;font-weight:600;letter-spacing:0.06em;text-decoration:none;">
+                ✉ tavoladeisanti@gmail.com
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT FORM (Formsubmit → tavoladeisanti@gmail.com) ── -->
+    <section class="contact-form-section" aria-labelledby="form-title">
+      <div class="container">
+        <div class="contact-form-inner">
+          <p class="contact-form-eyebrow">Contacto Directo</p>
+          <h2 class="contact-form-title" id="form-title">Escríbenos. Respondemos en menos de 24h.</h2>
+          <p class="contact-form-sub">Para nuevos pedidos, consultas sobre el Toscano IGP, información de precios o cualquier pregunta. Tu mensaje llega directamente a nuestro equipo.</p>
+
+          <form
+            action="https://formsubmit.co/tavoladeisanti@gmail.com"
+            method="POST"
+            id="contact-main-form"
+          >
+            <!-- Formsubmit config -->
+            <input type="hidden" name="_subject" value="Nuevo mensaje — Tavola dei Santi">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_next" value="https://tavoladeisanti.com/contatti.html?sent=true">
+            <input type="text" name="_honey" style="display:none">
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="form-name">Nombre completo *</label>
+                <input type="text" class="form-input" id="form-name" name="nombre" placeholder="Tu nombre" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="form-email">Email *</label>
+                <input type="email" class="form-input" id="form-email" name="email" placeholder="tu@email.com" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="form-phone">Teléfono / WhatsApp</label>
+                <input type="tel" class="form-input" id="form-phone" name="telefono" placeholder="+57 300 000 0000">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="form-tipo">Tipo de consulta</label>
+                <select class="form-select" id="form-tipo" name="tipo_consulta">
+                  <option value="pedido">Hacer un pedido</option>
+                  <option value="info">Información del producto</option>
+                  <option value="mayorista">Pedido al por mayor (wholesale)</option>
+                  <option value="otro">Otra consulta</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group full">
+                <label class="form-label" for="form-msg">Mensaje *</label>
+                <textarea class="form-textarea" id="form-msg" name="mensaje" placeholder="Cuéntanos qué necesitas..." required></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="form-submit" id="form-submit-btn">
+              ENVIAR MENSAJE →
+            </button>
+            <p class="form-note">⚡ Tu mensaje llega directamente a <strong>tavoladeisanti@gmail.com</strong>. Respondemos en menos de 24 horas hábiles.</p>
+          </form>
+
+          <!-- Success message -->
+          <div id="form-success" style="display:none;background:#f0f9f0;border:1px solid #3a7a3a;padding:2rem;margin-top:1rem;">
+            <p style="font-family:var(--font-serif);font-size:1.4rem;color:#3a7a3a;margin-bottom:0.5rem;">Mensaje enviado. ✅</p>
+            <p style="font-family:var(--font-sans);font-size:0.88rem;color:#555;">Gracias por escribirnos. Recibiremos tu mensaje en <strong>tavoladeisanti@gmail.com</strong> y te responderemos pronto.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>k" rel="noopener noreferrer" class="contact-wa-btn" id="ops-wa-btn" style="margin-top:1.5rem;">
+              <span class="contact-wa-dot"></span>
+              WhatsApp Operations →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MAP BANNER ────────────────────────────────────────── -->
+    <section class="map-banner" aria-label="Cobertura de entrega">
+      <div class="container">
+        <div class="map-banner-inner">
+          <p class="map-banner-text">
+            Importación directa<br>
+            <em>Italia → Colombia.</em><br>
+            Entregamos en todo el país.
+          </p>
+          <div>
+            <div class="map-banner-badge" style="margin-bottom:0.75rem;">🇮🇹 Campi Italiani · Toscana</div>
+            <div class="map-banner-badge">🇨🇴 Entrega Nacional Colombia</div>
+          </div>
+          <div style="font-family:var(--font-sans);font-size:0.8rem;color:rgba(255,255,255,0.7);max-width:260px;line-height:1.7;">
+            Todos nuestros productos viajan directamente desde los olivares de Campi Italiani y Toscana hasta tu puerta en Colombia — sin intermediarios, con cadena de frío y trazabilidad completa.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FAQ ───────────────────────────────────────────────── -->
+    <section class="faq-section" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="faq-title">Preguntas Frecuentes</h2>
+        </div>
+        <div class="faq-list" role="list">
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-ans-1">
+              <span class="faq-q-text">¿Cómo realizo un pedido de aceite de oliva italiano en Colombia?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-1" role="region" aria-labelledby="faq-btn-1">
+              <p>Puedes hacer tu pedido directamente desde nuestra tienda en línea seleccionando el producto, la cantidad y confirmando tu información de envío. También puedes escribirnos por WhatsApp (+57 311 2442039) o email (tavoladeisanti@gmail.com) para pedidos personalizados o consultas sobre nuestros aceites de oliva italianos premium en Colombia.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-ans-2">
+              <span class="faq-q-text">¿Cuánto tiempo tarda la entrega en Colombia?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-2" role="region" aria-labelledby="faq-btn-2">
+              <p>Los tiempos de entrega dependen de si el producto está en stock local o requiere importación directa desde Italia. Para productos en inventario, la entrega en Bogotá es de 2–4 días hábiles, y en el resto del país 3–6 días hábiles. Para pedidos especiales o importación directa Italia Colombia, te informamos el tiempo exacto al confirmar tu pedido.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-ans-3">
+              <span class="faq-q-text">¿Qué garantiza la calidad de los productos DOP?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-3" role="region" aria-labelledby="faq-btn-3">
+              <p>La certificación DOP (Denominazione di Origine Protetta) es el sello de calidad más riguroso de la Unión Europea para productos agroalimentarios. Garantiza que el aceite de oliva virgen extra proviene exclusivamente de zonas geográficas delimitadas (Campi Italiani, Toscana), con variedades de aceituna específicas, recolección manual y prensado en frío dentro de las 24 horas. Nuestra acidez máxima es &lt;0.3%, muy por debajo del límite de 0.8% que exige la categoría extra virgen.</p>
+            </div>
+          </div>
+
+          <div class="faq-item" role="listitem">
+            <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-ans-4">
+              <span class="faq-q-text">¿En qué moneda puedo pagar y cuáles son los métodos de pago?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer" id="faq-ans-4" role="region" aria-labelledby="faq-btn-4">
+              <p>Aceptamos pagos en EUR, USD y COP. Para compras en Colombia puedes pagar en pesos colombianos mediante transferencia bancaria, Nequi, Daviplata o contra entrega en Bogotá. Para pedidos internacionales, aceptamos transferencias en EUR y USD. Contáctanos para recibir los detalles de pago y confirmación de tu pedido de productos italianos premium en Colombia.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NEWSLETTER ─────────────────────────────────────────── -->
+    <section class="contact-newsletter" aria-labelledby="newsletter-cta-title">
+      <div class="container">
+        <div class="contact-newsletter-inner">
+          <p class="contact-newsletter-eyebrow">Newsletter · Novedades</p>
+          <h2 class="contact-newsletter-title" id="newsletter-cta-title">¿Quieres recibir nuestras novedades?</h2>
+          <p class="contact-newsletter-sub">Suscríbete a nuestra newsletter y recibe información sobre nuevos productos de importación directa Italia, recetas con aceite de oliva y ofertas exclusivas para una vida saludable premium en Colombia.</p>
+          <form class="contact-newsletter-form" id="contact-newsletter-form" onsubmit="handleContactNewsletter(event)">
+            <input type="email" class="contact-newsletter-input" id="contact-newsletter-email" placeholder="Tu dirección de email" required autocomplete="email" aria-label="Email para newsletter">
+            <button type="submit" class="contact-newsletter-btn" id="contact-newsletter-submit">Iscriviti</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-3">Cajas de Regalo</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Servicio al Cliente</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank">WhatsApp CS</a></li>
+            <li><a href="index.html#contatti">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <style>
+    .wa-float { position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;align-items:center;gap:0;filter:drop-shadow(0 4px 16px rgba(37,211,102,0.35));transition:transform 0.2s ease; }
+    .wa-float:hover { transform:scale(1.05); }
+    .wa-bubble { display:none;background:#fff;border:1px solid #e0dfdb;padding:0.6rem 1rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;color:#111;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+    .wa-float:hover .wa-bubble { display:block; }
+    .wa-btn { width:56px;height:56px;background:#25D366;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(37,211,102,0.45); }
+    .wa-btn svg { width:28px;height:28px;fill:#fff; }
+  </style>
+  <a class="wa-float" href="https://wa.me/573173715421?text=Hola%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" id="wa-float-btn" aria-label="Contatta su WhatsApp">
+    <span class="wa-bubble">Operations · +57 317 3715421</span>
+    <span class="wa-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    </span>
+  </a>
+
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Currency.initSwitcher();
+      Cart.updateCartUI();
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('in-view'); obs.unobserve(el.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+      const btn = document.getElementById('hamburger-btn');
+      const nav = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (btn && nav) {
+        btn.addEventListener('click', () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
+        close.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; });
+      }
+
+      // FAQ accordion
+      document.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.closest('.faq-item');
+          const isOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(i => {
+            i.classList.remove('open');
+            i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          });
+          if (!isOpen) {
+            item.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    });
+
+    function handleContactNewsletter(e) {
+      e.preventDefault();
+      const input = document.getElementById('contact-newsletter-email');
+      if (input && input.value) {
+        if (typeof showToast === 'function') showToast('✓ Iscrizione completata! Grazie.');
+        input.value = '';
+      }
+    }
+  </script>
+</body>
+</html>

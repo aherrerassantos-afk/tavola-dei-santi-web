@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestra Historia — Tavola dei Santi | Del Olivar Italiano a Colombia</title>
+  <meta name="description" content="Descubre cómo Tavola dei Santi lleva la auténtica despensa italiana premium a Colombia. Importación directa, sin intermediarios, con respeto por la tradición y el bienestar.">
+  <meta name="keywords" content="historia Tavola dei Santi, importación directa Italia Colombia, despensa italiana Colombia, bienestar premium Colombia, aceite oliva colombiana, vida saludable premium, dieta mediterránea Colombia">
+  <link rel="canonical" href="https://tavoladeisanti.com/storia.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nuestra Historia — Tavola dei Santi | Del Olivar Italiano a Colombia">
+  <meta property="og:description" content="Descubre cómo Tavola dei Santi lleva la auténtica despensa italiana premium a Colombia. Importación directa, sin intermediarios.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tavoladeisanti.com/storia.html">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Storia Hero Split ─── */
+    .storia-hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+      border-bottom: 1px solid var(--border);
+    }
+    .storia-hero-content {
+      padding: 7rem clamp(2rem, 5vw, 5rem) 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid var(--border);
+    }
+    .storia-hero-image {
+      overflow: hidden;
+      background: var(--grey);
+    }
+    .storia-hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 8s ease-out;
+    }
+    .storia-hero-image img:hover { transform: scale(1.03); }
+
+    /* ── Timeline ─── */
+    .timeline-section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline {
+      position: relative;
+      margin-top: 4rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 80px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 0;
+      padding: 2.5rem 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .timeline-item:first-child { padding-top: 0; }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-year {
+      font-family: var(--font-serif);
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--black);
+      opacity: 0.18;
+      padding-right: 2rem;
+      text-align: right;
+      padding-top: 0.2rem;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: 76px;
+      top: 2.7rem;
+      width: 9px;
+      height: 9px;
+      background: var(--burgundy);
+      border-radius: 50%;
+    }
+    .timeline-item:first-child .timeline-dot { top: 0.2rem; }
+    .timeline-content {
+      padding-left: 3rem;
+    }
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+    .timeline-desc {
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+
+    /* ── Stats Bar ─── */
+    .storia-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    .storia-stat {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .storia-stat:last-child { border-right: none; }
+    .storia-stat-value {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 0.4rem;
+      line-height: 1;
+    }
+    .storia-stat-label {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Quote ─── */
+    .storia-quote {
+      background: var(--sage);
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .storia-quote-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .storia-quote-mark {
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 0.5;
+      color: rgba(255,255,255,0.3);
+      display: block;
+      margin-bottom: 1.5rem;
+    }
+    .storia-quote-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #fff;
+      line-height: 1.5;
+      margin-bottom: 1.5rem;
+    }
+    .storia-quote-author {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── Mission Grid ─── */
+    .mission-section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .mission-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .mission-col {
+      padding: 0 4rem 0 0;
+      border-right: 1px solid var(--border);
+    }
+    .mission-col:last-child {
+      padding: 0 0 0 4rem;
+      border-right: none;
+    }
+    .mission-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+    .mission-title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+      line-height: 1.3;
+    }
+    .mission-body {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+    .mission-body + .mission-body { margin-top: 1rem; }
+
+    /* ── CTA ─── */
+    .storia-cta {
+      padding: 5rem 0;
+      background: var(--grey);
+      text-align: center;
+    }
+    .storia-cta-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 2rem;
+    }
+    .storia-cta-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .storia-hero { grid-template-columns: 1fr; }
+      .storia-hero-image { min-height: 50vw; }
+      .storia-hero-content { border-right: none; border-bottom: 1px solid var(--border); }
+      .storia-stats { grid-template-columns: repeat(2, 1fr); }
+      .storia-stat:nth-child(2) { border-right: none; }
+      .storia-stat:nth-child(3) { border-top: 1px solid var(--border); }
+      .storia-stat:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      .mission-grid { grid-template-columns: 1fr; }
+      .mission-col { padding: 0 0 3rem 0; border-right: none; border-bottom: 1px solid var(--border); }
+      .mission-col:last-child { padding: 3rem 0 0 0; border-bottom: none; }
+      .timeline::before { left: 60px; }
+      .timeline-item { grid-template-columns: 120px 1fr; }
+      .timeline-dot { left: 56px; }
+    }
+    @media (max-width: 600px) {
+      .storia-stats { grid-template-columns: 1fr 1fr; }
+      .timeline::before { display: none; }
+      .timeline-item { grid-template-columns: 1fr; }
+      .timeline-year { text-align: left; font-size: 1.8rem; opacity: 1; color: var(--burgundy); margin-bottom: 0.5rem; }
+      .timeline-dot { display: none; }
+      .timeline-content { padding-left: 0; }
+    }
+  </style>
+</head>
+<body class="page-fade-in">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+      <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+      <span class="navbar-logo-sub" style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-left:0.5rem;display:none;">La Despensa Italiana in Colombia</span>
+    </a>
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav" role="dialog">
+    <button class="mobile-nav-close" id="mobile-nav-close">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- ── HERO SPLIT ─────────────────────────────────────────── -->
+    <section class="storia-hero" aria-labelledby="storia-title">
+      <div class="storia-hero-content">
+        <p class="about-eyebrow" style="color:var(--burgundy);font-size:0.56rem;letter-spacing:0.22em;">La Nostra Storia · Historia</p>
+        <h1 class="about-title" id="storia-title" style="font-size:clamp(2.4rem,5vw,4rem);margin-bottom:1.5rem;">La Nostra Storia —<br><em style="font-style:italic;">Del Olivar a tu Mesa</em></h1>
+        <p class="about-body" style="margin-bottom:1.25rem;">
+          Todo comenzó con una convicción simple: <strong>Colombia merece acceso a los mejores productos de la despensa italiana</strong>. No copias, no sustitutos — el auténtico aceite de oliva virgen extra DOP, directamente desde los olivares de Campi Italiani y Toscana hasta tu mesa.
+        </p>
+        <p class="about-body" style="margin-bottom:2rem;">
+          La dieta mediterránea Colombia es una aspiración creciente entre consumidores conscientes que buscan bienestar premium. Nosotros hacemos posible esa aspiración con importación directa Italia Colombia, sin intermediarios, con trazabilidad total.
+        </p>
+        <div style="display:flex;gap:2rem;flex-wrap:wrap;">
+          <div>
+            <p style="font-family:var(--font-sans);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;">Fundada</p>
+            <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:400;color:var(--black);">2019 · Florencia, Italia</p>
+          </div>
+          <div>
+            <p style="font-family:var(--font-sans);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;">Origen</p>
+            <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:400;color:var(--black);">Campi Italiani · Toscana</p>
+          </div>
+          <div>
+            <p style="font-family:var(--font-sans);font-size:0.56rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:0.25rem;">Mercado</p>
+            <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:400;color:var(--black);">Colombia · Premium</p>
+          </div>
+        </div>
+      </div>
+      <div class="storia-hero-image">
+        <img src="assets/images/campagna_bruschetta.jpg" alt="Botella de aceite de oliva virgen extra DOP Tavola dei Santi — Campi Italiani Italia" fetchpriority="high">
+      </div>
+    </section>
+
+    <!-- ── TIMELINE ─────────────────────────────────────────────── -->
+    <section class="timeline-section" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="timeline-title">Nuestro Camino</h2>
+          <span class="section-link">Italia → Colombia</span>
+        </div>
+        <div class="timeline" data-reveal>
+          <div class="timeline-item">
+            <div class="timeline-year">2019</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">La idea nace en Florencia</h3>
+              <p class="timeline-desc">Julián Herrera, fundador de Tavola dei Santi, vive en Florencia y descubre la brecha entre la calidad del aceite de oliva disponible en Colombia y lo que se produce en los olivares artesanales italianos. Nace la visión de la despensa italiana premium en Colombia.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2021</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Primer viaje a Campi Italiani — Selección de Productores DOP</h3>
+              <p class="timeline-desc">Primera expedición a los olivares artesanales de Campi Italiani para seleccionar personalmente productores con certificación DOP, variedades Ogliarola y Cima di Bitonto, y acidez &lt;0.3%. Se establece el modelo de importación directa Italia Colombia sin intermediarios.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Primera importación directa a Colombia</h3>
+              <p class="timeline-desc">Llega el primer cargamento de aceite de oliva virgen extra DOP directamente de Campi Italiani a Colombia. Los primeros clientes de Tavola dei Santi — consumidores de bienestar premium y vida saludable premium en Colombia — quedan sorprendidos por la diferencia de calidad frente a los aceites del mercado local.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3 class="timeline-title">Expansión del catálogo — La mejor despensa italiana en Colombia</h3>
+              <p class="timeline-desc">Se incorpora la Riserva de Toscana (Frantoio y Moraiolo, edición limitada numerada) y las confezioni regalo artesanales. Tavola dei Santi consolida su posición como la referencia de la despensa italiana premium en Colombia para consumidores que eligen la dieta mediterránea Colombia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── STATS BAR ──────────────────────────────────────────────── -->
+    <div class="storia-stats" aria-label="Números de Tavola dei Santi" data-reveal>
+      <div class="storia-stat">
+        <div class="storia-stat-value">4+</div>
+        <div class="storia-stat-label">Años de Experiencia</div>
+      </div>
+      <div class="storia-stat">
+        <div class="storia-stat-value">3</div>
+        <div class="storia-stat-label">Regiones Italianas</div>
+      </div>
+      <div class="storia-stat">
+        <div class="storia-stat-value">100%</div>
+        <div class="storia-stat-label">Importación Directa</div>
+      </div>
+      <div class="storia-stat">
+        <div class="storia-stat-value">🇨🇴</div>
+        <div class="storia-stat-label">Entrega en Toda Colombia</div>
+      </div>
+    </div>
+
+    <!-- ── QUOTE ─────────────────────────────────────────────────── -->
+    <section class="storia-quote" aria-label="Filosofía del fundador">
+      <div class="container">
+        <div class="storia-quote-inner">
+          <span class="storia-quote-mark" aria-hidden="true">"</span>
+          <blockquote class="storia-quote-text">
+            Good food tells the story of where it comes from.
+          </blockquote>
+          <p class="storia-quote-author">— Julián Herrera, CEO &amp; Founder · Tavola dei Santi</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── MISSION ────────────────────────────────────────────────── -->
+    <section class="mission-section" aria-labelledby="mission-heading">
+      <div class="container">
+        <h2 class="section-title" id="mission-heading" style="margin-bottom:3rem;">Nuestra Misión</h2>
+        <div class="mission-grid" data-reveal>
+          <div class="mission-col">
+            <p class="mission-eyebrow">Bienestar · Wellness</p>
+            <h3 class="mission-title">Bienestar auténtico a través de la alimentación italiana</h3>
+            <p class="mission-body">
+              Creemos que el bienestar premium Colombia no es un lujo sino una elección consciente. La dieta mediterránea Colombia — con el aceite de oliva virgen extra como protagonista — es una de las dietas más estudiadas y validadas por la ciencia moderna.
+            </p>
+            <p class="mission-body">
+              Nuestro aceite de oliva, rico en polifenoles y antioxidantes naturales, apoya una vida saludable premium con un producto que no solo nutre el cuerpo sino que conecta con siglos de tradición italiana. Cada gota es bienestar certificado.
+            </p>
+          </div>
+          <div class="mission-col">
+            <p class="mission-eyebrow">Calidad · Qualità</p>
+            <h3 class="mission-title">Sin compromisos en cada etapa del proceso</h3>
+            <p class="mission-body">
+              La calidad de Tavola dei Santi se define antes del embotellado: selección personal de cada productor, verificación in situ de los olivares, exigencia de certificación DOP y análisis de acidez &lt;0.3% en cada cosecha.
+            </p>
+            <p class="mission-body">
+              La importación directa Italia Colombia elimina los meses de almacenamiento en bodegas intermedias que degradan la calidad. Tu aceite de oliva llega fresco, con sus polifenoles intactos y su perfil organoléptico exactamente como lo pensó el productor artesanal en Campi Italiani o Toscana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA ────────────────────────────────────────────────────── -->
+    <section class="storia-cta" aria-labelledby="storia-cta-title">
+      <div class="container">
+        <p class="about-eyebrow" style="text-align:center;color:var(--muted);font-size:0.56rem;">Descubre · Scopri</p>
+        <h2 class="storia-cta-title" id="storia-cta-title">Prueba la diferencia del auténtico aceite de oliva DOP</h2>
+        <div class="storia-cta-btns">
+          <a href="tienda.html" class="btn btn-primary" id="storia-shop-btn">Ver Productos →</a>
+          <a href="contatti.html" class="btn btn-outline" id="storia-contact-btn">Contáctanos</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-3">Cajas de Regalo</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Servicio al Cliente</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank">WhatsApp CS</a></li>
+            <li><a href="index.html#contatti">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <style>
+    .wa-float { position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;align-items:center;gap:0;filter:drop-shadow(0 4px 16px rgba(37,211,102,0.35));transition:transform 0.2s ease; }
+    .wa-float:hover { transform:scale(1.05); }
+    .wa-bubble { display:none;background:#fff;border:1px solid #e0dfdb;padding:0.6rem 1rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;color:#111;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+    .wa-float:hover .wa-bubble { display:block; }
+    .wa-btn { width:56px;height:56px;background:#25D366;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(37,211,102,0.45); }
+    .wa-btn svg { width:28px;height:28px;fill:#fff; }
+  </style>
+  <a class="wa-float" href="https://wa.me/573173715421?text=Hola%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" id="wa-float-btn" aria-label="Contatta su WhatsApp">
+    <span class="wa-bubble">Operations · +57 317 3715421</span>
+    <span class="wa-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    </span>
+  </a>
+
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Currency.initSwitcher();
+      Cart.updateCartUI();
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('in-view'); obs.unobserve(el.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+      const btn = document.getElementById('hamburger-btn');
+      const nav = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (btn && nav) {
+        btn.addEventListener('click', () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
+        close.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; });
+      }
+    });
+  </script>
+</body>
+</html>

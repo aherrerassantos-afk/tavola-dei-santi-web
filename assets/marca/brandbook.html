@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brand Book — Tavola dei Santi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #7A1535;
+      --burgundy-light: #9B2040;
+      --cream: #FAFAF8;
+      --cream-dark: #F0EFEC;
+      --black: #111111;
+      --grey: #888888;
+      --border: #E0DFDB;
+      --sage: #8A9A7A;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { background: var(--cream); color: var(--black); font-family: var(--font-sans); }
+
+    /* ── Layout ── */
+    .bb-page { max-width: 960px; margin: 0 auto; padding: 0 2rem 6rem; }
+    .bb-section { padding: 5rem 0; border-top: 1px solid var(--border); }
+    .bb-section:first-of-type { border-top: none; }
+    .bb-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--grey); margin-bottom: 0.75rem; }
+    .bb-title { font-family: var(--font-serif); font-size: 2.8rem; font-weight: 300; color: var(--black); margin-bottom: 1.5rem; line-height: 1.15; }
+    .bb-body { font-size: 0.9rem; line-height: 1.9; color: var(--grey); max-width: 640px; }
+    .bb-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+    .bb-grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+
+    /* ── Cover ── */
+    .bb-cover {
+      background: var(--burgundy);
+      color: #fff;
+      padding: 7rem 0 6rem;
+      text-align: center;
+      margin: 0 -2rem 0;
+      padding-left: 2rem; padding-right: 2rem;
+    }
+    .bb-cover-logo { width: 160px; height: 160px; object-fit: contain; margin: 0 auto 2.5rem; filter: brightness(0) invert(1); }
+    .bb-cover-title { font-family: var(--font-serif); font-size: 1rem; font-weight: 300; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; }
+    .bb-cover-name { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 300; color: #fff; margin-bottom: 0.5rem; }
+    .bb-cover-sub { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .bb-cover-date { margin-top: 3rem; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.35); }
+
+    /* ── Logo section ── */
+    .logo-showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2.5rem; }
+    .logo-box {
+      display: flex; align-items: center; justify-content: center;
+      padding: 3rem 2rem; flex-direction: column; gap: 1.5rem;
+    }
+    .logo-box img { width: 180px; height: 180px; object-fit: contain; }
+    .logo-box-label { font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .logo-box--cream { background: var(--cream); color: var(--grey); }
+    .logo-box--burgundy { background: var(--burgundy); color: rgba(255,255,255,0.5); }
+    .logo-box--black { background: var(--black); color: rgba(255,255,255,0.4); }
+    .logo-box--grey { background: var(--cream-dark); color: var(--grey); }
+
+    .logo-rule { margin-top: 2.5rem; }
+    .logo-rule-title { font-family: var(--font-serif); font-size: 1.1rem; margin-bottom: 1rem; color: var(--black); }
+    .dos-donts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.5rem; }
+    .dos, .donts { padding: 1.5rem; }
+    .dos { background: #f0f7f0; border-left: 3px solid #5a8a5a; }
+    .donts { background: #fdf0f0; border-left: 3px solid #8a3a3a; }
+    .dos-title, .donts-title { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; margin-bottom: 0.75rem; }
+    .dos-title { color: #3a6a3a; }
+    .donts-title { color: #8a3a3a; }
+    .dos ul, .donts ul { list-style: none; }
+    .dos ul li::before { content: "✓ "; color: #5a8a5a; }
+    .donts ul li::before { content: "✗ "; color: #8a3a3a; }
+    .dos ul li, .donts ul li { font-size: 0.82rem; line-height: 1.8; color: var(--black); }
+
+    /* ── Colors ── */
+    .color-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+    .color-swatch { }
+    .swatch-box { width: 100%; aspect-ratio: 1; border: 1px solid var(--border); }
+    .swatch-name { font-size: 0.72rem; font-weight: 500; margin-top: 0.6rem; color: var(--black); }
+    .swatch-hex { font-size: 0.65rem; color: var(--grey); letter-spacing: 0.05em; font-family: monospace; margin-top: 0.15rem; }
+    .swatch-use { font-size: 0.6rem; color: var(--grey); margin-top: 0.25rem; line-height: 1.5; }
+
+    /* ── Typography ── */
+    .type-row { padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+    .type-row:last-child { border-bottom: none; }
+    .type-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
+    .type-meta-name { font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--grey); font-weight: 600; }
+    .type-meta-spec { font-size: 0.62rem; color: var(--grey); font-family: monospace; }
+    .type-display { font-family: var(--font-serif); font-size: 3.5rem; font-weight: 300; color: var(--black); line-height: 1.1; }
+    .type-heading { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; color: var(--black); }
+    .type-subheading { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 300; color: var(--black); font-style: italic; }
+    .type-body { font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.9; color: var(--black); max-width: 560px; }
+    .type-label { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--black); }
+    .type-caption { font-family: var(--font-sans); font-size: 0.75rem; color: var(--grey); line-height: 1.7; }
+
+    /* ── Tone of Voice ── */
+    .tov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .tov-card { border: 1px solid var(--border); padding: 2rem; }
+    .tov-card-title { font-family: var(--font-serif); font-size: 1.1rem; color: var(--black); margin-bottom: 0.75rem; }
+    .tov-card-body { font-size: 0.82rem; line-height: 1.8; color: var(--grey); }
+    .tov-tag { display: inline-block; font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; padding: 0.2rem 0.5rem; background: var(--burgundy); color: #fff; margin-bottom: 1rem; }
+
+    /* ── Usage Examples ── */
+    .usage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 2rem; }
+    .usage-box { padding: 2.5rem 2rem; }
+    .usage-box--light { background: var(--cream-dark); }
+    .usage-box--dark { background: var(--black); }
+    .usage-label { font-size: 0.58rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--grey); margin-bottom: 1.5rem; }
+    .usage-label--inv { color: rgba(255,255,255,0.4); }
+
+    /* ── Taglines ── */
+    .tagline-list { margin-top: 2rem; }
+    .tagline-item { padding: 1.5rem 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 80px 1fr; gap: 2rem; align-items: start; }
+    .tagline-lang { font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); padding-top: 0.25rem; }
+    .tagline-text { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 300; font-style: italic; color: var(--black); }
+
+    /* ── Nav ── */
+    .bb-nav {
+      position: sticky; top: 0; background: var(--black); padding: 0.75rem 2rem;
+      display: flex; gap: 2rem; z-index: 100; margin: 0 -2rem;
+    }
+    .bb-nav a { color: rgba(255,255,255,0.5); font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: color 0.2s; }
+    .bb-nav a:hover { color: #fff; }
+
+    @media (max-width: 700px) {
+      .bb-grid2, .logo-showcase, .dos-donts, .usage-row, .tov-grid { grid-template-columns: 1fr; }
+      .color-grid { grid-template-columns: repeat(3, 1fr); }
+      .bb-title { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bb-page">
+
+  <!-- COVER -->
+  <div class="bb-cover">
+    <img class="bb-cover-logo" src="logo_oficial.png" alt="Logo Tavola dei Santi">
+    <p class="bb-cover-title">Brand Book</p>
+    <h1 class="bb-cover-name">Tavola dei Santi</h1>
+    <p class="bb-cover-sub">La Despensa Italiana in Colombia</p>
+    <p class="bb-cover-date">Versione 1.0 · Giugno 2025 · Uso interno e agenzie</p>
+  </div>
+
+  <!-- NAV -->
+  <nav class="bb-nav">
+    <a href="#intro">Intro</a>
+    <a href="#logo">Logo</a>
+    <a href="#colori">Colori</a>
+    <a href="#tipografia">Tipografia</a>
+    <a href="#voce">Voce</a>
+    <a href="#tagline">Tagline</a>
+    <a href="#uso">Uso</a>
+  </nav>
+
+  <!-- INTRO -->
+  <section class="bb-section" id="intro">
+    <p class="bb-label">01 — Introduzione</p>
+    <h2 class="bb-title">Chi siamo,<br>cosa rappresentiamo.</h2>
+    <p class="bb-body">
+      Tavola dei Santi nasce dall'amore per la tradizione gastronomica italiana e dalla volontà di portare in Colombia il sapore autentico dell'olio extra vergine d'oliva DOP. Ogni bottiglia è numerata, tracciabile e raccolta a mano. Siamo un ponte tra l'oliveto e la tua cucina.
+    </p>
+    <div class="bb-grid2" style="margin-top:2.5rem;">
+      <div style="padding:2rem; background:var(--cream-dark); border-left:3px solid var(--burgundy);">
+        <p class="bb-label" style="color:var(--burgundy);">Missione</p>
+        <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:300;line-height:1.7;">Preservare l'autenticità dell'olio italiano e portarla sulle tavole colombiane con rispetto, pazienza e passione.</p>
+      </div>
+      <div style="padding:2rem; background:var(--cream-dark); border-left:3px solid var(--black);">
+        <p class="bb-label">Visione</p>
+        <p style="font-family:var(--font-serif);font-size:1.1rem;font-weight:300;line-height:1.7;">Essere il riferimento premium per i prodotti agroalimentari italiani in America Latina, costruendo fiducia bottiglia dopo bottiglia.</p>
+      </div>
+    </div>
+    <div class="bb-grid3" style="margin-top:1.5rem;">
+      <div style="padding:1.5rem 0; border-top:2px solid var(--burgundy);">
+        <p class="bb-label" style="color:var(--burgundy);">Autenticità</p>
+        <p style="font-size:0.82rem;line-height:1.8;color:var(--grey);">Ogni prodotto proviene da un produttore selezionato, con certificazione DOP e tracciabilità completa.</p>
+      </div>
+      <div style="padding:1.5rem 0; border-top:2px solid var(--black);">
+        <p class="bb-label">Qualità</p>
+        <p style="font-size:0.82rem;line-height:1.8;color:var(--grey);">Prima spremitura a freddo entro 24 ore dalla raccolta. Acidità massima &lt;0.3%. Bottiglia in vetro scuro.</p>
+      </div>
+      <div style="padding:1.5rem 0; border-top:2px solid var(--sage);">
+        <p class="bb-label" style="color:var(--sage);">Connessione</p>
+        <p style="font-size:0.82rem;line-height:1.8;color:var(--grey);">Un ponte diretto tra i produttori italiani e le famiglie colombiane che cercano il sapore vero.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOGO -->
+  <section class="bb-section" id="logo">
+    <p class="bb-label">02 — Logo</p>
+    <h2 class="bb-title">Il marchio ufficiale.</h2>
+    <p class="bb-body">
+      Il logo di Tavola dei Santi è una figura femminile seduta in posizione meditativa, con un'aura solare radiante e una bottiglia d'olio tra le mani. Racchiusa in un ovale con il nome curvo in alto e il claim in basso. Il logo è intoccabile nella sua struttura — non si distorce, non si ricrea, non si altera.
+    </p>
+
+    <div class="logo-showcase">
+      <div class="logo-box logo-box--cream">
+        <img src="logo_oficial.png" alt="Logo principale">
+        <span class="logo-box-label">Principale — su fondo chiaro</span>
+      </div>
+      <div class="logo-box logo-box--burgundy">
+        <img src="logo_negativo.png" alt="Logo negativo" style="filter:brightness(0) invert(1);">
+        <span class="logo-box-label">Negativo — su fondo scuro/bordeaux</span>
+      </div>
+      <div class="logo-box logo-box--black">
+        <img src="logo_negativo.png" alt="Logo su nero">
+        <span class="logo-box-label">Negativo — su fondo nero</span>
+      </div>
+      <div class="logo-box logo-box--grey">
+        <img src="logo_oficial.png" alt="Logo su grigio">
+        <span class="logo-box-label">Principale — su fondo grigio chiaro</span>
+      </div>
+    </div>
+
+    <div class="logo-rule" style="margin-top:3rem;">
+      <div class="dos-donts">
+        <div class="dos">
+          <p class="dos-title">✓ Da fare sempre</p>
+          <ul>
+            <li>Usare il file originale fornito (PNG o SVG ufficiale)</li>
+            <li>Rispettare lo spazio minimo intorno al logo (1× altezza della figura)</li>
+            <li>Usarlo in bordeaux su crema, o bianco su scuro</li>
+            <li>Ridimensionare proporzionalmente mantenendo l'aspect ratio</li>
+            <li>Dimensione minima: 80px di larghezza digitale, 2cm stampa</li>
+          </ul>
+        </div>
+        <div class="donts">
+          <p class="donts-title">✗ Non fare mai</p>
+          <ul>
+            <li>Modificare i colori del logo (niente rosa, blu, verde ecc.)</li>
+            <li>Allungare, schiacciare o ruotare il logo</li>
+            <li>Aggiungere ombre, bagliori o effetti grafici</li>
+            <li>Ricreare il logo con altri font o elementi</li>
+            <li>Posizionarlo su sfondi fotografici senza overlay adeguato</li>
+            <li>Usare solo la figura senza testo (non è un'icona autonoma)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLORI -->
+  <section class="bb-section" id="colori">
+    <p class="bb-label">03 — Colori</p>
+    <h2 class="bb-title">La palette cromatica.</h2>
+    <p class="bb-body">Quattro colori principali definiscono l'identità visiva di Tavola dei Santi. Il bordeaux è il colore del marchio — sacro e intoccabile. La crema è la base. Il nero per i testi. Il salvia come accento caldo e naturale.</p>
+
+    <div class="color-grid">
+      <div class="color-swatch">
+        <div class="swatch-box" style="background:#7A1535;"></div>
+        <p class="swatch-name">Bordeaux</p>
+        <p class="swatch-hex">#7A1535</p>
+        <p class="swatch-use">Colore primario del brand. Logo, accenti, CTA principali.</p>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-box" style="background:#FAFAF8; border:1px solid #e0dfdb;"></div>
+        <p class="swatch-name">Crema</p>
+        <p class="swatch-hex">#FAFAF8</p>
+        <p class="swatch-use">Background principale. Sfondo del logo, carta intestata.</p>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-box" style="background:#111111;"></div>
+        <p class="swatch-name">Nero</p>
+        <p class="swatch-hex">#111111</p>
+        <p class="swatch-use">Testi principali, titoli, navbar, footer.</p>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-box" style="background:#8A9A7A;"></div>
+        <p class="swatch-name">Salvia</p>
+        <p class="swatch-hex">#8A9A7A</p>
+        <p class="swatch-use">Accento secondario. Sezioni speciali, quote, nature.</p>
+      </div>
+      <div class="color-swatch">
+        <div class="swatch-box" style="background:#888888;"></div>
+        <p class="swatch-name">Grigio</p>
+        <p class="swatch-hex">#888888</p>
+        <p class="swatch-use">Testi secondari, sottotitoli, caption.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem; padding:2rem; background:var(--black); display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.5rem;">
+      <div style="padding:1.5rem; background:#7A1535; text-align:center; color:#fff;">
+        <p style="font-family:var(--font-serif);font-size:1.1rem;">Bordeaux</p>
+        <p style="font-size:0.62rem;letter-spacing:0.1em;opacity:0.7;">Principale</p>
+      </div>
+      <div style="padding:1.5rem; background:#FAFAF8; text-align:center; color:#111;">
+        <p style="font-family:var(--font-serif);font-size:1.1rem;">Crema</p>
+        <p style="font-size:0.62rem;letter-spacing:0.1em;color:#888;">Base</p>
+      </div>
+      <div style="padding:1.5rem; background:#8A9A7A; text-align:center; color:#fff;">
+        <p style="font-family:var(--font-serif);font-size:1.1rem;">Salvia</p>
+        <p style="font-size:0.62rem;letter-spacing:0.1em;opacity:0.7;">Accento</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIPOGRAFIA -->
+  <section class="bb-section" id="tipografia">
+    <p class="bb-label">04 — Tipografia</p>
+    <h2 class="bb-title">I caratteri del brand.</h2>
+    <p class="bb-body">Due famiglie tipografiche in dialogo: Cormorant Garamond per i titoli — elegante, italiana, con grazie storica. Inter per il corpo — pulita, moderna, leggibile.</p>
+
+    <div style="margin-top:2.5rem;">
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Display / Titolo principale</span>
+          <span class="type-meta-spec">Cormorant Garamond · Light 300 · 3.5–5rem</span>
+        </div>
+        <div class="type-display">Good food tells the story<br>of where it comes from.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Heading secondario</span>
+          <span class="type-meta-spec">Cormorant Garamond · Regular 400 · 1.8–2.5rem</span>
+        </div>
+        <div class="type-heading">Dall'oliveto alla tua tavola.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Citazioni / Quote</span>
+          <span class="type-meta-spec">Cormorant Garamond · Italic Light · 1.2–1.5rem</span>
+        </div>
+        <div class="type-subheading">Ogni bottiglia racconta la storia di dove viene.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Corpo testo</span>
+          <span class="type-meta-spec">Inter · Regular 400 · 0.85–0.95rem · line-height 1.8</span>
+        </div>
+        <div class="type-body">Tavola dei Santi seleziona personalmente ogni produttore, visita gli uliveti e verifica ogni fase del processo: dalla raccolta manuale alla spremitura a freddo entro 24 ore, fino all'imbottigliamento in vetro scuro.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Label / Etichette UI</span>
+          <span class="type-meta-spec">Inter · SemiBold 600 · 0.6rem · letter-spacing 0.18em · UPPERCASE</span>
+        </div>
+        <div class="type-label">Olio Extra Vergine · DOP Certificato · Prima Spremitura</div>
+      </div>
+      <div class="type-row">
+        <div class="type-meta">
+          <span class="type-meta-name">Caption / Note</span>
+          <span class="type-meta-spec">Inter · Light 300 · 0.72–0.78rem · color #888</span>
+        </div>
+        <div class="type-caption">Spedizione aerea diretta dall'Italia. Temperatura controllata. Ogni bottiglia è numerata e tracciabile dalla raccolta al consumo.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VOCE DEL BRAND -->
+  <section class="bb-section" id="voce">
+    <p class="bb-label">05 — Voce del Brand</p>
+    <h2 class="bb-title">Come parliamo.</h2>
+    <p class="bb-body">La voce di Tavola dei Santi è calda, autorevole e poetica. Non usiamo gergo commerciale. Parliamo come un produttore italiano che ama il suo lavoro — con orgogio, rispetto per la tradizione e cura per il cliente.</p>
+
+    <div class="tov-grid">
+      <div class="tov-card">
+        <span class="tov-tag">Siamo</span>
+        <p class="tov-card-title">Autentici & Caldi</p>
+        <p class="tov-card-body">Parliamo in prima persona, con calore umano. Il cliente è un ospite alla nostra tavola, non un numero d'ordine.</p>
+        <div style="margin-top:1.25rem; padding:1rem; background:var(--cream-dark); font-family:var(--font-serif); font-size:0.95rem; font-style:italic; color:var(--black);">"Ogni bottiglia è il risultato di una raccolta manuale e una spremitura a freddo entro 24 ore. Non è solo olio — è un pezzo d'Italia."</div>
+      </div>
+      <div class="tov-card">
+        <span class="tov-tag">Siamo</span>
+        <p class="tov-card-title">Esperti & Rispettosi</p>
+        <p class="tov-card-body">Conosciamo il prodotto a fondo. Educhiamo il cliente senza essere pedanti. La qualità si spiega da sola.</p>
+        <div style="margin-top:1.25rem; padding:1rem; background:var(--cream-dark); font-family:var(--font-serif); font-size:0.95rem; font-style:italic; color:var(--black);">"Un'acidità inferiore allo 0.3% non è un numero — è la misura della cura con cui è stato prodotto."</div>
+      </div>
+      <div class="tov-card" style="border-top:2px solid #ccc; background:#f8f8f5;">
+        <span class="tov-tag" style="background:var(--grey);">Non siamo</span>
+        <p class="tov-card-title">Aggressivi</p>
+        <p class="tov-card-body">Niente urgenza artificiale, niente sconti "solo per oggi", niente hype. La qualità non si svende.</p>
+        <div style="margin-top:1.25rem; padding:1rem; background:#eee; font-family:var(--font-serif); font-size:0.95rem; font-style:italic; color:#888; text-decoration:line-through;">"⚡ OFFERTA LIMITATA! Compra ora prima che finisca!!!"</div>
+      </div>
+      <div class="tov-card" style="border-top:2px solid #ccc; background:#f8f8f5;">
+        <span class="tov-tag" style="background:var(--grey);">Non siamo</span>
+        <p class="tov-card-title">Freddi o Corporativi</p>
+        <p class="tov-card-body">Non parliamo come una multinazionale. Siamo una piccola impresa con grande cuore e grande qualità.</p>
+        <div style="margin-top:1.25rem; padding:1rem; background:#eee; font-family:var(--font-serif); font-size:0.95rem; font-style:italic; color:#888; text-decoration:line-through;">"Il nostro portafoglio prodotti ottimizza la proposta di valore nel segmento premium."</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAGLINE -->
+  <section class="bb-section" id="tagline">
+    <p class="bb-label">06 — Tagline & Claim</p>
+    <h2 class="bb-title">Le nostre parole chiave.</h2>
+    <p class="bb-body">Il claim ufficiale del brand appare sempre nel logo. Le tagline editoriali accompagnano le campagne e la comunicazione digitale.</p>
+
+    <div class="tagline-list">
+      <div class="tagline-item">
+        <span class="tagline-lang">Logo claim</span>
+        <span class="tagline-text">La Despensa Italiana in Colombia</span>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-lang">Principale</span>
+        <span class="tagline-text">Good food tells the story of where it comes from.</span>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-lang">Italiano</span>
+        <span class="tagline-text">Il buon cibo racconta la storia di dove viene.</span>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-lang">Spagnolo</span>
+        <span class="tagline-text">La buena comida cuenta la historia de donde viene.</span>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-lang">Prodotto</span>
+        <span class="tagline-text">Dall'oliveto alla tua tavola, senza compromessi.</span>
+      </div>
+      <div class="tagline-item">
+        <span class="tagline-lang">Social</span>
+        <span class="tagline-text">Italia in una bottiglia. Campi Italiani. Toscana. Tavola dei Santi.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- USO CORRETTO -->
+  <section class="bb-section" id="uso">
+    <p class="bb-label">07 — Applicazioni</p>
+    <h2 class="bb-title">Il brand in uso.</h2>
+    <p class="bb-body">Il logo su sfondi chiari usa il bordeaux originale. Su sfondi scuri, usa la versione negativa in bianco. Non esistono altre varianti approvate.</p>
+
+    <div class="usage-row">
+      <div class="usage-box usage-box--light">
+        <p class="usage-label">✓ Corretto — sfondo chiaro</p>
+        <img src="logo_oficial.png" alt="Logo su chiaro" style="width:120px;height:120px;object-fit:contain;">
+      </div>
+      <div class="usage-box usage-box--dark">
+        <p class="usage-label usage-label--inv">✓ Corretto — sfondo scuro</p>
+        <img src="logo_negativo.png" alt="Logo su scuro" style="width:120px;height:120px;object-fit:contain;filter:brightness(0) invert(1);">
+      </div>
+    </div>
+
+    <div style="margin-top:3rem; padding:2rem; background:var(--cream-dark);">
+      <p class="bb-label">Contatti Brand</p>
+      <p style="font-family:var(--font-serif);font-size:1.1rem;margin-bottom:0.5rem;">Per domande sull'uso del logo e dell'identità visiva</p>
+      <p style="font-size:0.82rem;color:var(--grey);">Email: <a href="mailto:tavoladeisanti@gmail.com" style="color:var(--burgundy);">tavoladeisanti@gmail.com</a></p>
+      <p style="font-size:0.82rem;color:var(--grey);margin-top:0.25rem;">WhatsApp: <a href="https://wa.me/573112442039" style="color:var(--burgundy);">+57 311 2442039</a></p>
+    </div>
+
+    <div style="margin-top:2rem; text-align:center; padding:3rem; background:var(--burgundy);">
+      <img src="logo_oficial.png" alt="Logo Tavola dei Santi" style="width:120px;height:120px;object-fit:contain;filter:brightness(0) invert(1);margin-bottom:1.5rem;">
+      <p style="font-family:var(--font-serif);font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;color:rgba(255,255,255,0.5);">Tavola dei Santi · Brand Book v1.0 · 2025</p>
+      <p style="font-family:var(--font-serif);font-size:0.7rem;color:rgba(255,255,255,0.3);margin-top:0.5rem;">Documento riservato · Uso interno e agenzie partner</p>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

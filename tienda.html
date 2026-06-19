@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toscano IGP — Aceite de Oliva Extra Virgen · Tavola dei Santi Colombia</title>
+  <meta name="description" content="Compra el Toscano IGP 0,5l — aceite de oliva extra virgen certificado, importado directamente de los campos italianos. Disponible en 0,5L, 6×0,5L y 12×0,5L. Entrega en Colombia.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Product Page Layout ── */
+    .product-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Image Gallery ── */
+    .product-gallery {
+      position: relative;
+      background: var(--grey);
+      overflow: hidden;
+    }
+    .gallery-main {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: contain;
+      object-position: center;
+      padding: 3rem;
+      transition: opacity 0.35s ease;
+    }
+    .gallery-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      padding: 1rem 1.5rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    .gallery-thumb {
+      width: 64px;
+      height: 64px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      object-fit: contain;
+      padding: 0.35rem;
+      transition: border-color 0.2s;
+      background: #fff;
+    }
+    .gallery-thumb.active,
+    .gallery-thumb:hover {
+      border-color: var(--black);
+    }
+    .product-badge-overlay {
+      position: absolute;
+      top: 1.25rem;
+      left: 1.25rem;
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.7rem;
+    }
+
+    /* ── Product Info Panel ── */
+    .product-info {
+      padding: 3.5rem 3rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      border-left: 1px solid var(--border);
+    }
+    .product-category {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .product-name {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 300;
+      color: var(--black);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+    .product-subtitle {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 1.75rem;
+    }
+    .product-availability {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: #3a7a3a;
+      margin-bottom: 2rem;
+    }
+    .availability-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3a7a3a;
+      flex-shrink: 0;
+    }
+
+    /* ── Variant Selector ── */
+    .variant-section {
+      margin-bottom: 2rem;
+    }
+    .variant-label {
+      font-family: var(--font-sans);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+    .variant-options {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .variant-btn {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+      border-radius: 0;
+    }
+    .variant-btn:hover {
+      border-color: var(--black);
+    }
+    .variant-btn.active {
+      background: var(--black);
+      color: #fff;
+      border-color: var(--black);
+    }
+
+    /* ── Price Display ── */
+    .price-display {
+      margin-bottom: 2rem;
+    }
+    .price-original {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 0.2rem;
+    }
+    .price-current {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1;
+    }
+    .price-per-unit {
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+    .price-discount-tag {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+
+    /* ── Quantity & Actions ── */
+    .quantity-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+    }
+    .qty-btn {
+      width: 36px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--black);
+      transition: background 0.15s;
+    }
+    .qty-btn:hover { background: var(--grey); }
+    .qty-input {
+      width: 44px;
+      height: 44px;
+      text-align: center;
+      border: none;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      color: var(--black);
+      background: transparent;
+    }
+    .btn-add-cart-main {
+      flex: 1;
+      background: var(--black);
+      color: #fff;
+      border: 1px solid var(--black);
+      padding: 0 1.5rem;
+      height: 44px;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .btn-add-cart-main:hover { background: #333; }
+
+    /* ── Discount Notice ── */
+    .discount-notice {
+      background: var(--grey);
+      border-left: 3px solid var(--burgundy);
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      color: var(--black);
+      line-height: 1.6;
+    }
+    .discount-notice strong { color: var(--burgundy); }
+
+    /* ── Product Details Accordion ── */
+    .product-details {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .detail-row {
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .detail-row-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    .detail-row-title {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+    .detail-row-icon {
+      font-size: 1rem;
+      color: var(--muted);
+      transition: transform 0.2s;
+    }
+    .detail-row.open .detail-row-icon { transform: rotate(45deg); }
+    .detail-row-body {
+      display: none;
+      padding-bottom: 1rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.8;
+      color: var(--muted);
+    }
+    .detail-row.open .detail-row-body { display: block; }
+
+    /* ── Product Specs ── */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: var(--border);
+      margin: 3rem 0 0;
+    }
+    .spec-item {
+      background: var(--white);
+      padding: 1.5rem;
+      text-align: center;
+    }
+    .spec-value {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.3rem;
+    }
+    .spec-label {
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Story Section ── */
+    .product-story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 400px;
+    }
+    .product-story-image {
+      background: var(--grey);
+      overflow: hidden;
+    }
+    .product-story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .product-story-content {
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--black);
+      color: #fff;
+    }
+    .story-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 1.25rem;
+    }
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+    .story-body {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .product-page { grid-template-columns: 1fr; }
+      .product-info { border-left: none; border-top: 1px solid var(--border); padding: 2rem 1.25rem; }
+      .specs-grid { grid-template-columns: repeat(2, 1fr); }
+      .product-story { grid-template-columns: 1fr; }
+      .product-story-image { min-height: 280px; }
+      .product-story-content { padding: 2.5rem 1.5rem; }
+      .gallery-thumbs { display: none; }
+    }
+  </style>
+</head>
+<body class="page-fade-in">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+      <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+    </a>
+
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" class="active" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group" aria-label="Seleccionar moneda">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MOBILE NAV -->
+  <div class="mobile-nav" id="mobile-nav" role="dialog" aria-label="Menú móvil">
+    <button class="mobile-nav-close" id="mobile-nav-close" aria-label="Cerrar menú">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- PRODUCT PAGE -->
+    <section class="product-page">
+
+      <!-- LEFT: Gallery -->
+      <div class="product-gallery">
+        <span class="product-badge-overlay">IGP Certificado</span>
+        <img
+          class="gallery-main"
+          id="gallery-main-img"
+          src="assets/images/toscano_igp_500ml_real.webp"
+          alt="Toscano IGP 0,5l — Aceite de Oliva Extra Virgen"
+        >
+        <div class="gallery-thumbs">
+          <img class="gallery-thumb active" src="assets/images/toscano_igp_500ml_real.webp" alt="Frente — Botella 0,5L" onclick="switchImage(this, 'assets/images/toscano_igp_500ml_real.webp')">
+          <img class="gallery-thumb" src="assets/images/toscano_igp_retro.jpg" alt="Retro — Etiqueta informativa" onclick="switchImage(this, 'assets/images/toscano_igp_retro.jpg')">
+          <img class="gallery-thumb" src="assets/images/toscano_igp_6pack_real.webp" alt="Pack 6 × 0,5L" onclick="switchImage(this, 'assets/images/toscano_igp_6pack_real.webp')">
+          <img class="gallery-thumb" src="assets/images/toscano_igp_12pack_real.webp" alt="Pack 12 × 0,5L" onclick="switchImage(this, 'assets/images/toscano_igp_12pack_real.webp')">
+        </div>
+      </div>
+
+      <!-- RIGHT: Info -->
+      <div class="product-info">
+        <p class="product-category">Aceite de Oliva Extra Virgen · IGP Toscano · Campi Italiani</p>
+        <h1 class="product-name">Toscano IGP<br>0,5l</h1>
+        <p class="product-subtitle">Bio · Extra Vergine di Oliva · Indicazione Geografica Protetta</p>
+
+        <div class="product-availability">
+          <span class="availability-dot"></span>
+          <span>En stock, listo para enviar</span>
+        </div>
+
+        <!-- VARIANT SELECTOR -->
+        <div class="variant-section">
+          <span class="variant-label">Formato y Cantidad</span>
+          <div class="variant-options">
+            <button class="variant-btn active" data-variant="single" onclick="selectVariant(this)" id="var-single">
+              0,5L
+            </button>
+            <button class="variant-btn" data-variant="six" onclick="selectVariant(this)" id="var-six">
+              6 × 0,5L
+            </button>
+            <button class="variant-btn" data-variant="twelve" onclick="selectVariant(this)" id="var-twelve">
+              12 × 0,5L
+            </button>
+          </div>
+        </div>
+
+        <!-- PRICE -->
+        <div class="price-display" id="price-display">
+          <div class="price-current" id="price-current">
+            <!-- Filled by JS -->
+          </div>
+          <div class="price-per-unit" id="price-per-unit"></div>
+        </div>
+
+        <!-- DISCOUNT NOTICE (shown only for 12-pack) -->
+        <div class="discount-notice" id="discount-notice" style="display:none;">
+          Con la compra de <strong>12 botellas</strong> recibes un <strong>10% DE DESCUENTO</strong> ya calculado en el precio.
+        </div>
+
+        <!-- QUANTITY + ADD TO CART -->
+        <div class="quantity-row">
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)" aria-label="Reducir cantidad">−</button>
+            <input class="qty-input" type="number" id="qty-input" value="1" min="1" max="99" aria-label="Cantidad">
+            <button class="qty-btn" onclick="changeQty(1)" aria-label="Aumentar cantidad">+</button>
+          </div>
+          <button class="btn-add-cart-main" id="add-cart-btn" onclick="addToCart()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            Agregar al Carrito
+          </button>
+        </div>
+
+        <!-- PRODUCT DETAILS ACCORDION -->
+        <div class="product-details">
+          <div class="detail-row" onclick="toggleDetail(this)" id="detail-uso">
+            <div class="detail-row-header">
+              <span class="detail-row-title">Uso recomendado</span>
+              <span class="detail-row-icon">+</span>
+            </div>
+            <div class="detail-row-body">
+              Ideal para ensaladas y bruschettas sabrosas, pinzimonio, tartar y carpaccio. En sopas, pastas y risottos de sabores definidos, platos de tradición, excelente con quesos curados, carnes, bacalao y para acompañar el sushi. Perfecto para el uso cotidiano en la cocina.
+            </div>
+          </div>
+          <div class="detail-row" onclick="toggleDetail(this)" id="detail-origen">
+            <div class="detail-row-header">
+              <span class="detail-row-title">Origen y Certificación</span>
+              <span class="detail-row-icon">+</span>
+            </div>
+            <div class="detail-row-body">
+              Producido en los campos italianos de la Toscana. Certificación IGP (Indicazione Geografica Protetta) — la garantía europea de origen y calidad. Primera prensada en frío a menos de 27°C, acidez máxima &lt;0,3%. Cosecha manual estacional.
+            </div>
+          </div>
+          <div class="detail-row" onclick="toggleDetail(this)" id="detail-envio">
+            <div class="detail-row-header">
+              <span class="detail-row-title">Información de Envío</span>
+              <span class="detail-row-icon">+</span>
+            </div>
+            <div class="detail-row-body">
+              Importación aérea directa desde Italia a Colombia. Temperatura controlada durante el transporte. Entrega disponible en toda Colombia. Contacta a nuestro equipo de operaciones para tiempos de entrega específicos en tu ciudad.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SPECS BAR -->
+    <div class="specs-grid">
+      <div class="spec-item">
+        <div class="spec-value">&lt;0,3%</div>
+        <div class="spec-label">Acidez Máxima</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-value">IGP</div>
+        <div class="spec-label">Certificación Europea</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-value">24h</div>
+        <div class="spec-label">Desde Cosecha al Prensado</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-value">✈</div>
+        <div class="spec-label">Envío Aéreo Italia→Colombia</div>
+      </div>
+    </div>
+
+    <!-- PRODUCT STORY -->
+    <section class="product-story">
+      <div class="product-story-image">
+        <img src="assets/images/toscano_igp_6pack_real.webp" alt="Toscano IGP — Campi Italiani" loading="lazy">
+      </div>
+      <div class="product-story-content">
+        <p class="story-eyebrow">La Historia del Producto</p>
+        <h2 class="story-title">De los campos italianos a tu mesa.</h2>
+        <p class="story-body">
+          El Toscano IGP es el resultado de siglos de tradición olivícola toscana. Cada botella contiene aceitunas cosechadas a mano en su punto óptimo de madurez, prensadas en frío en menos de 24 horas para preservar todos los polifenoles y antioxidantes naturales.<br><br>
+          La certificación IGP (Indicazione Geografica Protetta) garantiza el origen y el proceso de producción bajo la estricta normativa europea. Es el aceite que los italianos usan en su cocina todos los días — y ahora lo llevamos directamente a Colombia.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Customer Service</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank" rel="noopener">WhatsApp CS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP -->
+  <style>
+    .wa-float { position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;align-items:center;filter:drop-shadow(0 4px 16px rgba(37,211,102,0.35));transition:transform 0.2s ease; }
+    .wa-float:hover { transform:scale(1.05); }
+    .wa-bubble { display:none;background:#fff;border:1px solid #e0dfdb;padding:0.6rem 1rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;color:#111;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+    .wa-float:hover .wa-bubble { display:block; }
+    .wa-btn { width:56px;height:56px;background:#25D366;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(37,211,102,0.45); }
+    .wa-btn svg { width:28px;height:28px;fill:#fff; }
+  </style>
+  <a class="wa-float" href="https://wa.me/573173715421?text=Hola%2C%20tengo%20una%20consulta%20sobre%20el%20Toscano%20IGP." target="_blank" rel="noopener noreferrer" id="wa-float-btn" aria-label="Contactar por WhatsApp">
+    <span class="wa-bubble">Operations · +57 317 3715421</span>
+    <span class="wa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg></span>
+  </a>
+
+  <!-- SCRIPTS -->
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script>
+    // ── Variant Data (prices with +40% margin on Frantoio Franci costs) ──
+    // Cost: 0.5L=€16 → sale €22.40 | 6×0.5L=€96 → sale €134.40 | 12×0.5L=€172.80 → sale €241.92
+    const VARIANTS = {
+      single: {
+        id: 'toscano-igp-500ml',
+        label: '0,5L',
+        priceEur: 22.40,
+        originalEur: null,
+        img: 'assets/images/toscano_igp_500ml_real.webp',
+        perUnit: null,
+        discount: false
+      },
+      six: {
+        id: 'toscano-igp-6x500ml',
+        label: '6 × 0,5L',
+        priceEur: 134.40,
+        originalEur: null,
+        img: 'assets/images/toscano_igp_6pack_real.webp',
+        perUnit: 22.40,
+        discount: false
+      },
+      twelve: {
+        id: 'toscano-igp-12x500ml',
+        label: '12 × 0,5L',
+        priceEur: 241.92,
+        originalEur: 268.80,
+        img: 'assets/images/toscano_igp_12pack_real.webp',
+        perUnit: 20.16,
+        discount: true
+      }
+    };
+
+    let currentVariant = 'single';
+    let currentQty = 1;
+
+    function updatePriceDisplay() {
+      const v = VARIANTS[currentVariant];
+      const priceDisplay = document.getElementById('price-current');
+      const perUnitEl = document.getElementById('price-per-unit');
+      const discountNotice = document.getElementById('discount-notice');
+
+      const price = Currency.format(v.priceEur);
+      let html = price;
+      if (v.originalEur) {
+        const orig = Currency.format(v.originalEur);
+        html = `<span style="font-size:1rem;color:var(--muted);text-decoration:line-through;font-family:var(--font-sans);display:block;margin-bottom:0.2rem;">${orig}</span>${price}<span class="price-discount-tag">−10%</span>`;
+      }
+      priceDisplay.innerHTML = html;
+
+      if (v.perUnit) {
+        perUnitEl.textContent = `${Currency.format(v.perUnit)} por botella`;
+      } else {
+        perUnitEl.textContent = '';
+      }
+
+      discountNotice.style.display = v.discount ? 'block' : 'none';
+    }
+
+    function selectVariant(btn) {
+      document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentVariant = btn.dataset.variant;
+
+      // Update image
+      const v = VARIANTS[currentVariant];
+      const mainImg = document.getElementById('gallery-main-img');
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.src = v.img;
+        mainImg.style.opacity = '1';
+      }, 200);
+
+      updatePriceDisplay();
+    }
+
+    function switchImage(thumb, src) {
+      document.querySelectorAll('.gallery-thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      const mainImg = document.getElementById('gallery-main-img');
+      mainImg.style.opacity = '0';
+      setTimeout(() => { mainImg.src = src; mainImg.style.opacity = '1'; }, 200);
+    }
+
+    function changeQty(delta) {
+      const input = document.getElementById('qty-input');
+      currentQty = Math.max(1, Math.min(99, parseInt(input.value || 1) + delta));
+      input.value = currentQty;
+    }
+
+    function addToCart() {
+      const v = VARIANTS[currentVariant];
+      const qty = parseInt(document.getElementById('qty-input').value || 1);
+      for (let i = 0; i < qty; i++) {
+        Cart.add({
+          id: v.id,
+          name: `Toscano IGP — ${v.label}`,
+          priceEur: v.priceEur,
+          image: v.img,
+          variant: v.label,
+          category: 'Aceite de Oliva Extra Virgen'
+        });
+      }
+      // Visual feedback
+      const btn = document.getElementById('add-cart-btn');
+      btn.textContent = '✓ Agregado';
+      btn.style.background = '#3a7a3a';
+      setTimeout(() => {
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg> Agregar al Carrito';
+        btn.style.background = '';
+      }, 1800);
+    }
+
+    function toggleDetail(row) {
+      row.classList.toggle('open');
+    }
+
+    // Init mobile nav
+    function initMobileNav() {
+      const btn = document.getElementById('hamburger-btn');
+      const nav = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
+      close.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      Currency.initSwitcher();
+      Cart.updateCartUI();
+      initMobileNav();
+      updatePriceDisplay(); // Initial price render
+
+      // Update prices when currency changes
+      const origInit = Currency.initSwitcher;
+      document.querySelectorAll('.currency-btn').forEach(btn => {
+        btn.addEventListener('click', () => setTimeout(updatePriceDisplay, 50));
+      });
+    });
+  </script>
+  <script src="js/i18n.js"></script>
+</body>
+</html>

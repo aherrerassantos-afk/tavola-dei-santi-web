@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros Productores — Tavola dei Santi | Olivares DOP Campi Italiani y Toscana</title>
+  <meta name="description" content="Conoce los productores artesanales italianos detrás de cada botella de Tavola dei Santi. Olivares DOP de Campi Italiani y Toscana, recolección manual, prensado en frío.">
+  <meta name="keywords" content="productores aceite oliva Campi Italiani Toscana, aceite oliva artesanal Italia, olivares DOP Italia, recolección manual aceite oliva, prensado frío 24 horas, aceite oliva calidad premium">
+  <link rel="canonical" href="https://tavoladeisanti.com/produttori.html">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Nuestros Productores — Tavola dei Santi | Olivares DOP Campi Italiani y Toscana">
+  <meta property="og:description" content="Conoce los productores artesanales italianos detrás de cada botella de Tavola dei Santi. Olivares DOP de Campi Italiani y Toscana, recolección manual, prensado en frío.">
+  <meta property="og:type" content="website">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <style>
+    /* ── Page Header ─── */
+    .page-header {
+      padding: 7rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .page-eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      margin-bottom: 1rem;
+    }
+    .page-header-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+      line-height: 1.1;
+    }
+    .page-header-sub {
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      line-height: 1.85;
+      color: var(--muted);
+      max-width: 640px;
+    }
+
+    /* ── Producer Split Sections ─── */
+    .producer-section {
+      border-bottom: 1px solid var(--border);
+    }
+    .producer-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 70vh;
+    }
+    .producer-split--reverse .producer-image { order: 2; }
+    .producer-split--reverse .producer-content { order: 1; border-right: 1px solid var(--border); border-left: none; }
+    .producer-image {
+      overflow: hidden;
+      background: var(--grey);
+      position: relative;
+    }
+    .producer-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+    .producer-image:hover img { transform: scale(1.04); }
+    .producer-image-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.5rem 2rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.55), transparent);
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .producer-tag {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.3rem 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.58rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+    .producer-content {
+      padding: 4rem clamp(2rem, 4vw, 4.5rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-left: 1px solid var(--border);
+    }
+    .producer-number {
+      font-family: var(--font-serif);
+      font-size: 4rem;
+      font-weight: 300;
+      color: var(--black);
+      opacity: 0.08;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .producer-region {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .producer-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 300;
+      color: var(--black);
+      margin-bottom: 1.25rem;
+      line-height: 1.2;
+    }
+    .producer-body {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      line-height: 1.85;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .producer-specs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+    .producer-spec {
+      padding: 1rem 1.25rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .producer-spec:nth-child(2n) { border-right: none; }
+    .producer-spec:nth-last-child(-n+2) { border-bottom: none; }
+    .producer-spec-label {
+      font-family: var(--font-sans);
+      font-size: 0.54rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .producer-spec-value {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--black);
+    }
+
+    /* ── Process Steps ─── */
+    .process-section {
+      padding: 6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 3.5rem;
+    }
+    .process-step {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+      position: relative;
+    }
+    .process-step:last-child { border-right: none; }
+    .process-step-num {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+    .process-step-title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 400;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+    }
+    .process-step-desc {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .process-arrow {
+      position: absolute;
+      top: 2.9rem;
+      right: -0.65rem;
+      font-size: 0.8rem;
+      color: var(--border);
+      z-index: 1;
+    }
+    .process-step:last-child .process-arrow { display: none; }
+
+    /* ── Values Bar ─── */
+    .values-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .values-bar-item {
+      padding: 2.5rem 3rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .values-bar-item:last-child { border-right: none; }
+    .values-bar-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--burgundy);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .values-bar-text {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--black);
+    }
+
+    /* ── Cert CTA ─── */
+    .cert-cta {
+      padding: 5rem 0;
+      background: var(--grey);
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .producer-split { grid-template-columns: 1fr; }
+      .producer-image { min-height: 50vw; }
+      .producer-content { border-left: none; border-top: 1px solid var(--border); }
+      .producer-split--reverse .producer-image { order: 1; }
+      .producer-split--reverse .producer-content { order: 2; border-right: none; border-top: 1px solid var(--border); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-step:nth-child(2) { border-right: none; }
+      .process-step:nth-child(3) { border-top: 1px solid var(--border); }
+      .process-step:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      .process-arrow { display: none; }
+      .values-bar { grid-template-columns: 1fr; }
+      .values-bar-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .values-bar-item:last-child { border-bottom: none; }
+    }
+    @media (max-width: 600px) {
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+      .process-step:last-child { border-bottom: none; }
+      .producer-specs { grid-template-columns: 1fr; }
+      .producer-spec { border-right: none; }
+      .producer-spec:nth-last-child(-n+2) { border-bottom: 1px solid var(--border); }
+      .producer-spec:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body class="page-fade-in">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <span class="topbar-text" data-i18n="topbar">
+      Importación directa de Italia · Aceite DOP certificado · EUR / USD / COP
+    </span>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="main-nav">
+    <a href="index.html" class="navbar-logo" aria-label="Tavola dei Santi – Home">
+      <img src="assets/images/logo.png" alt="Tavola dei Santi" style="height:52px;width:auto;object-fit:contain;" class="navbar-logo-img">
+      <span class="navbar-logo-sub" style="font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:#888;margin-left:0.5rem;display:none;">La Despensa Italiana in Colombia</span>
+    </a>
+    <nav class="navbar-nav" role="navigation" aria-label="Navegación principal">
+      <a href="tienda.html" id="nav-negozio" data-i18n="nav-negozio">La Tienda</a>
+      <a href="nosotros.html" id="nav-chi" data-i18n="nav-chi">Quiénes Somos</a>
+      <a href="contatti.html" id="nav-contatti" data-i18n="nav-contatti">Contacto</a>
+    </nav>
+    <div class="navbar-actions">
+      <div class="lang-switcher" role="group" aria-label="Seleccionar idioma">
+        <button class="lang-btn active" data-lang="es" id="btn-es">ES</button>
+        <button class="lang-btn" data-lang="en" id="btn-en">EN</button>
+        <button class="lang-btn" data-lang="it" id="btn-it">IT</button>
+      </div>
+      <div class="currency-switcher" role="group">
+        <button class="currency-btn" data-currency="EUR" id="btn-eur">EUR</button>
+        <button class="currency-btn" data-currency="USD" id="btn-usd">USD</button>
+        <button class="currency-btn" data-currency="COP" id="btn-cop">COP</button>
+      </div>
+      <a href="carrito.html" class="cart-btn" id="cart-icon-link" aria-label="Carrito">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <button class="hamburger" id="hamburger-btn" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobile-nav" role="dialog">
+    <button class="mobile-nav-close" id="mobile-nav-close">✕</button>
+    <a href="tienda.html" data-i18n="mobile-negozio">La Tienda</a>
+    <a href="nosotros.html" data-i18n="mobile-chi">Quiénes Somos</a>
+    <a href="contatti.html" data-i18n="mobile-contatti">Contacto</a>
+    <a href="carrito.html" data-i18n="mobile-cart">Carrito</a>
+  </div>
+
+  <!-- MAIN -->
+  <main id="main-content">
+
+    <!-- ── PAGE HEADER ────────────────────────────────────────────── -->
+    <section class="page-header" aria-labelledby="prod-title">
+      <div class="container">
+        <p class="page-eyebrow">I Nostri Produttori · Nuestros Productores</p>
+        <h1 class="page-header-title" id="prod-title">I Nostri Produttori —<br><em style="font-style:italic;">Los Mejores Olivares de Italia</em></h1>
+        <p class="page-header-sub">
+          Cada botella que llega a Colombia tiene un nombre, una historia y un paisaje detrás. Seleccionamos personalmente cada productor artesanal de <strong>aceite de oliva Campi Italiani</strong> y <strong>aceite de oliva Toscana</strong>, visitamos los olivares y verificamos cada etapa del proceso — desde la cosecha hasta el prensado en frío dentro de las 24 horas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── PRODUCER 1: PUGLIA ─────────────────────────────────────── -->
+    <section class="producer-section" aria-labelledby="campi italiani-title" id="campi italiani">
+      <div class="producer-split">
+        <div class="producer-image">
+          <img src="assets/images/campagna_cucina.jpg" alt="Aceite de oliva virgen extra DOP Campi Italiani — Ogliarola y Cima di Bitonto, recolección manual" loading="eager">
+          <div class="producer-image-overlay">
+            <span class="producer-tag">DOP Certificato</span>
+            <span class="producer-tag">Raccolta Manuale</span>
+            <span class="producer-tag">Campi Italiani · Italia</span>
+          </div>
+        </div>
+        <div class="producer-content" data-reveal>
+          <div class="producer-number" aria-hidden="true">01</div>
+          <p class="producer-region">Campi Italiani, Italia · El Corazón del Aceite Italiano</p>
+          <h2 class="producer-title" id="campi italiani-title">Campi Italiani — El Corazón<br>del Aceite Italiano</h2>
+          <p class="producer-body">
+            Campi Italiani produce más del 40% del aceite de oliva de Italia y alberga algunos de los olivares más antiguos del mundo — árboles centenarios con siglos de tradición aceitera. Nuestro productor artesanal de Campi Italiani trabaja exclusivamente con las variedades autóctonas <strong>Ogliarola</strong> y <strong>Cima di Bitonto</strong>, reconocidas por sus notas frutadas, picante elegante y bajo nivel de acidez.
+          </p>
+          <p class="producer-body">
+            El aceite de oliva artesanal Italia de este olivar se recolecta a mano durante la cosecha estacional de octubre–noviembre, cuando las aceitunas están en su punto óptimo de maduración. El prensado en frío ocurre en las primeras 6 horas tras la cosecha, preservando todos los polifenoles y antioxidantes naturales. El resultado: una acidez &lt;0.3% — tres veces más estricta que el límite legal para extra virgen.
+          </p>
+          <div class="producer-specs">
+            <div class="producer-spec">
+              <div class="producer-spec-label">Variedades</div>
+              <div class="producer-spec-value">Ogliarola · Cima di Bitonto</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Acidez Máxima</div>
+              <div class="producer-spec-value">&lt;0.3%</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Cosecha</div>
+              <div class="producer-spec-value">100% Manual · Oct–Nov</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Certificación</div>
+              <div class="producer-spec-value">DOP · UE Reg. 1151/2012</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRODUCER 2: TOSCANA ──────────────────────────────────────── -->
+    <section class="producer-section" aria-labelledby="toscana-title" id="toscana">
+      <div class="producer-split producer-split--reverse">
+        <div class="producer-image">
+          <img src="assets/images/olio_800ml.png" alt="Aceite de oliva virgen extra DOP Toscana — Riserva de autor edición limitada, Frantoio y Moraiolo" loading="lazy">
+          <div class="producer-image-overlay">
+            <span class="producer-tag">Edizione Limitata</span>
+            <span class="producer-tag">Prima Spremitura</span>
+            <span class="producer-tag">Toscana · Italia</span>
+          </div>
+        </div>
+        <div class="producer-content" data-reveal>
+          <div class="producer-number" aria-hidden="true">02</div>
+          <p class="producer-region">Toscana, Italia · La Riserva de Autor</p>
+          <h2 class="producer-title" id="toscana-title">Toscana —<br>La Riserva de Autor</h2>
+          <p class="producer-body">
+            Nuestra selección toscana es una edición limitada numerada — producida en pequeñas cantidades, con cada botella identificada por número de lote y fecha de cosecha. El aceite de oliva Toscana de autor trabaja con las variedades <strong>Frantoio</strong> y <strong>Moraiolo</strong>, nativas de las colinas de la Toscana central, reconocidas por su perfil complejo: notas herbáceas, almendradas y un picante persistente característico de los aceites de oliva premium artesanal.
+          </p>
+          <p class="producer-body">
+            La primera prensada frío aceite oliva ocurre estrictamente dentro de las 24 horas desde la cosecha, a temperatura controlada inferior a 27°C. Este proceso de aceite de oliva premium artesanal garantiza que los polifenoles bioactivos — responsables de los beneficios antiinflamatorios y antioxidantes — se preserven intactos en cada botella de la edición limitada aceite oliva Italia.
+          </p>
+          <div class="producer-specs">
+            <div class="producer-spec">
+              <div class="producer-spec-label">Variedades</div>
+              <div class="producer-spec-value">Frantoio · Moraiolo</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Prensado</div>
+              <div class="producer-spec-value">Frío &lt;27°C · &lt;24h</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Edición</div>
+              <div class="producer-spec-value">Limitada · Numerada</div>
+            </div>
+            <div class="producer-spec">
+              <div class="producer-spec-label">Perfil</div>
+              <div class="producer-spec-value">Herbáceo · Almendrado</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PROCESS ────────────────────────────────────────────────── -->
+    <section class="process-section" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title" id="process-title">El Proceso · Dal Campo alla Bottiglia</h2>
+        </div>
+        <div class="process-grid" data-reveal>
+          <div class="process-step" id="step-cosecha">
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step-num" aria-label="Paso 1">01</div>
+            <h3 class="process-step-title">Cosecha Manual</h3>
+            <p class="process-step-desc">
+              Las aceitunas se recolectan a mano o con varillas mecánicas suaves durante la ventana óptima de maduración (octubre–noviembre). Ninguna aceituna cae al suelo. La recolección manual aceite oliva es el primer factor diferenciador de calidad.
+            </p>
+          </div>
+          <div class="process-step" id="step-prensado">
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step-num" aria-label="Paso 2">02</div>
+            <h3 class="process-step-title">Prensado en Frío &lt;24h</h3>
+            <p class="process-step-desc">
+              Las aceitunas se prensan en frío dentro de las primeras 6–24 horas desde la cosecha, a temperatura &lt;27°C. El prensado frío 24 horas es la clave para preservar los polifenoles, antioxidantes y el perfil aromático completo del aceite.
+            </p>
+          </div>
+          <div class="process-step" id="step-analisis">
+            <span class="process-arrow" aria-hidden="true">→</span>
+            <div class="process-step-num" aria-label="Paso 3">03</div>
+            <h3 class="process-step-title">Análisis de Acidez</h3>
+            <p class="process-step-desc">
+              Cada lote se analiza en laboratorio certificado para verificar la acidez libre (&lt;0.3%), índice de peróxidos y panel de cata organoléptica. Solo los lotes que superan todos los estándares llevan la etiqueta Tavola dei Santi.
+            </p>
+          </div>
+          <div class="process-step" id="step-dop">
+            <div class="process-step-num" aria-label="Paso 4">04</div>
+            <h3 class="process-step-title">Certificación DOP</h3>
+            <p class="process-step-desc">
+              El ente certificador DOP inspecciona los olivares, el frantoio (molino) y los registros de cosecha. Cada botella recibe su número de lote, fecha de cosecha y el sello DOP de la Unión Europea — la garantía más rigurosa del aceite de oliva artesanal Italia.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── VALUES BAR ─────────────────────────────────────────────── -->
+    <div class="values-bar" data-reveal aria-label="Nuestros valores de producción">
+      <div class="values-bar-item">
+        <span class="values-bar-dot" aria-hidden="true"></span>
+        <span class="values-bar-text">Trazabilidad Total</span>
+      </div>
+      <div class="values-bar-item">
+        <span class="values-bar-dot" aria-hidden="true"></span>
+        <span class="values-bar-text">Cosecha Estacional</span>
+      </div>
+      <div class="values-bar-item">
+        <span class="values-bar-dot" aria-hidden="true"></span>
+        <span class="values-bar-text">Sin Intermediarios</span>
+      </div>
+    </div>
+
+    <!-- ── CERT CTA ───────────────────────────────────────────────── -->
+    <section class="cert-cta" aria-labelledby="cert-cta-title">
+      <div class="container" style="max-width:600px;margin:0 auto;">
+        <p class="page-eyebrow" style="text-align:center;color:var(--muted);">Certificaciones · Garanzie</p>
+        <h2 class="section-title" id="cert-cta-title" style="text-align:center;margin-bottom:1.25rem;">¿Quieres entender qué garantiza cada certificación?</h2>
+        <p style="font-family:var(--font-sans);font-size:0.88rem;color:var(--muted);line-height:1.8;text-align:center;margin-bottom:2.5rem;">
+          Aprende a identificar un aceite de oliva de calidad real — la diferencia entre DOP, primera prensada y el aceite de oliva genérico que encuentra en el supermercado.
+        </p>
+        <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+          <a href="certificazioni.html" class="btn btn-primary" id="prod-cert-btn">Ver Certificaciones →</a>
+          <a href="tienda.html" class="btn btn-outline" id="prod-shop-btn">Comprar Ahora</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo"><img src="assets/images/logo.png" alt="Tavola dei Santi" style="width:72px;height:72px;object-fit:contain;filter:brightness(0) invert(1);opacity:0.85;"></div>
+          <div class="footer-brand-name">Tavola dei Santi</div>
+          <p class="footer-brand-desc" data-i18n="footer-desc">La despensa italiana premium en Colombia. Importación directa, calidad DOP, bienestar auténtico en tu mesa.</p>
+          <div class="footer-social">
+            <a href="https://instagram.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://wa.me/573112442039" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            <a href="https://facebook.com/tavoladeisanti" target="_blank" rel="noopener noreferrer">Facebook</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col1-title">Tienda</div>
+          <ul>
+            <li><a href="tienda.html" data-i18n="footer-col1-1">Todos los Productos</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-2">Aceite Extra Virgen</a></li>
+            <li><a href="tienda.html" data-i18n="footer-col1-3">Cajas de Regalo</a></li>
+            <li><a href="carrito.html" data-i18n="footer-col1-4">Carrito</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col2-title">La Empresa</div>
+          <ul>
+            <li><a href="nosotros.html" data-i18n="footer-col2-1">Quiénes Somos</a></li>
+            <li><a href="storia.html" data-i18n="footer-col2-2">Nuestra Historia</a></li>
+            <li><a href="produttori.html" data-i18n="footer-col2-3">Productores</a></li>
+            <li><a href="certificazioni.html" data-i18n="footer-col2-4">Certificaciones</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title" data-i18n="footer-col3-title">Servicio al Cliente</div>
+          <ul>
+            <li><a href="mailto:tavoladeisanti@gmail.com">tavoladeisanti@gmail.com</a></li>
+            <li><a href="tel:+573112442039">+57 311 2442039</a></li>
+            <li><a href="https://wa.me/573112442039" target="_blank">WhatsApp CS</a></li>
+            <li><a href="index.html#contatti">Newsletter</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-copy" data-i18n="footer-copy">© 2025 Tavola dei Santi. Todos los derechos reservados.</p>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer-privacy">Política de Privacidad</a>
+          <a href="#" data-i18n="footer-terms">Términos de Servicio</a>
+          <a href="#" data-i18n="footer-cookie">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <style>
+    .wa-float { position:fixed;bottom:2rem;right:2rem;z-index:8000;display:flex;align-items:center;gap:0;filter:drop-shadow(0 4px 16px rgba(37,211,102,0.35));transition:transform 0.2s ease; }
+    .wa-float:hover { transform:scale(1.05); }
+    .wa-bubble { display:none;background:#fff;border:1px solid #e0dfdb;padding:0.6rem 1rem;font-family:var(--font-sans);font-size:0.72rem;font-weight:500;letter-spacing:0.06em;color:#111;white-space:nowrap;box-shadow:0 2px 12px rgba(0,0,0,0.1); }
+    .wa-float:hover .wa-bubble { display:block; }
+    .wa-btn { width:56px;height:56px;background:#25D366;display:flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 4px 16px rgba(37,211,102,0.45); }
+    .wa-btn svg { width:28px;height:28px;fill:#fff; }
+  </style>
+  <a class="wa-float" href="https://wa.me/573173715421?text=Hola%2C%20soy%20cliente%20de%20Tavola%20dei%20Santi%20y%20tengo%20una%20consulta." target="_blank" rel="noopener noreferrer" id="wa-float-btn" aria-label="Contatta su WhatsApp">
+    <span class="wa-bubble">Operations · +57 317 3715421</span>
+    <span class="wa-btn">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.543 5.875L0 24l6.29-1.516A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.782 9.782 0 01-5.03-1.388l-.36-.214-3.733.9.939-3.618-.235-.372A9.772 9.772 0 012.182 12C2.182 6.578 6.578 2.182 12 2.182S21.818 6.578 21.818 12 17.422 21.818 12 21.818z"/></svg>
+    </span>
+  </a>
+
+  <script src="js/currency.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/i18n.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      Currency.initSwitcher();
+      Cart.updateCartUI();
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(el => { if (el.isIntersecting) { el.target.classList.add('in-view'); obs.unobserve(el.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+      const btn = document.getElementById('hamburger-btn');
+      const nav = document.getElementById('mobile-nav');
+      const close = document.getElementById('mobile-nav-close');
+      if (btn && nav) {
+        btn.addEventListener('click', () => { nav.classList.add('open'); btn.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; });
+        close.addEventListener('click', () => { nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); document.body.style.overflow=''; });
+      }
+    });
+  </script>
+</body>
+</html>
