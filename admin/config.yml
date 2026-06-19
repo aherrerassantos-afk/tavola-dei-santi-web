@@ -1,0 +1,26 @@
+backend:
+  name: github
+  repo: aherrerassantos-afk/tavola-dei-santi-web
+  branch: main
+  site_domain: tavoladeisanti.com
+
+media_folder: "assets/images/uploads"
+public_folder: "/assets/images/uploads"
+
+collections:
+  - name: "blog_collection"
+    label: "Blog & SEO"
+    files:
+      - label: "Articoli del Blog"
+        name: "posts"
+        file: "data/posts.json"
+        fields:
+          - label: "Lista Articoli"
+            name: "items"
+            widget: "list"
+            fields:
+              - {label: "Titolo", name: "title", widget: "string"}
+              - {label: "Data di pubblicazione", name: "date", widget: "datetime"}
+              - {label: "Immagine Copertina", name: "thumbnail", widget: "image", required: false}
+              - {label: "Descrizione SEO (Meta)", name: "description", widget: "text"}
+              - {label: "Corpo dell'Articolo", name: "body", widget: "markdown"}
