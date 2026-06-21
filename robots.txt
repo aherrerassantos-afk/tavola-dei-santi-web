@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Blocca solo l'area admin
+Disallow: /admin/
+
+Sitemap: https://tavoladeisanti.com/sitemap.xml
