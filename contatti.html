@@ -1,6 +1,22 @@
 <!DOCTYPE html>
 <html lang="es-CO">
 <head>
+<!-- Google Analytics 4 — BLuearroyo analitics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JXTBCDYTEK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JXTBCDYTEK');
+  // Track form submissions as lead events
+  document.addEventListener('submit', function(e){
+    gtag('event', 'generate_lead', {
+      'event_category': 'Form',
+      'event_label': document.title,
+      'value': 1
+    });
+  });
+</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contacto Pedidos Aceite Oliva Italiano Colombia | Bogotá y Medellín | Tavola dei Santi</title>
