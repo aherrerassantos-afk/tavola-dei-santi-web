@@ -855,5 +855,27 @@
       }
     }
   </script>
+
+<script>
+// MILA LEADS — Tavola dei Santi
+(function(){
+  var form = document.getElementById('contact-main-form');
+  if(!form) return;
+  form.addEventListener('submit', function(){
+    var data = {
+      nome: document.getElementById('form-name')?.value || '',
+      email: document.getElementById('form-email')?.value || '',
+      telefono: document.getElementById('form-phone')?.value || '',
+      note: document.getElementById('form-msg')?.value || '',
+      tipo_cliente: 'B2B/B2C',
+      zona: 'Italia/Colombia'
+    };
+    fetch('https://aherreras.app.n8n.cloud/webhook/leads/tavola-dei-santi', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)
+    }).catch(function(){});
+    // Form continues to formsubmit.co normally
+  });
+})();
+</script>
 </body>
 </html>
